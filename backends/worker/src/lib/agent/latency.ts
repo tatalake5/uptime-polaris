@@ -1,0 +1,142 @@
+import { latencySummary, type LatencyTarget, type LatencyPoint, type LatencySummary } from '../../../../../shared/host-monitor';
+import type { Agent, Env } from '../../types';
+import { parseOptions } from '../../types';
+import { getDB } from '../db/factory';
+import { databaseIdentity } from '../db/setup-control';
+import { hostSQL } from './host-monitor';
+import { agentIsOnline, agentStaleAfterSec } from './liveness';
+import type { ProbeJob } from './probes';
+
+const LATENCY_TARGETS_CACHE_TTL_MS = 30_000;
+interface LatencyTargetsCacheEntry { at: number; targets: LatencyTarget[] }
+let d1LatencyTargetsCache = new WeakMap<D1Database, LatencyTargetsCacheEntry>();
+const postgresLatencyTargetsCache = new Map<string, LatencyTargetsCacheEntry>();
+
+export function invalidateLatencyTargetsCache(env?: Env): void {
+  if (!env) {
+    d1LatencyTargetsCache = new WeakMap<D1Database, LatencyTargetsCacheEntry>();
+    postgresLatencyTargetsCache.clear();
+    return;
+  }
+  const target = databaseIdentity(env);
+  if (typeof target === 'string') postgresLatencyTargetsCache.delete(target);
+  else d1LatencyTargetsCache.delete(target);
+}
+
+export function latencyTarget(row: Record<string, unknown>): LatencyTarget {
+  return { id: String(row.id), name: String(row.name), protocol: row.protocol as 'tcp' | 'icmp', host: String(row.host),
+    port: row.port == null ? null : Number(row.port), interval_seconds: Number(row.interval_seconds), timeout_ms: Number(row.timeout_ms),
+    agent_ids: JSON.parse(String(row.agent_ids)), is_public: Number(row.is_public) === 1, enabled: Number(row.enabled) === 1,
+    sort_order: Number(row.sort_order), created_at: String(row.created_at), updated_at: String(row.updated_at) };
+}
+export async function loadLatencyTargets(env: Env): Promise<LatencyTarget[]> {
+  const target = databaseIdentity(env), now = Date.now();
+  const cached = typeof target === 'string' ? postgresLatencyTargetsCache.get(target) : d1LatencyTargetsCache.get(target);
+  if (cached && now - cached.at < LATENCY_TARGETS_CACHE_TTL_MS) return structuredClone(cached.targets);
+  const targets = (await getDB(env).query<Record<string, unknown>>('SELECT * FROM agent_latency_targets ORDER BY sort_order,name,id')).map(latencyTarget);
+  const entry = { at: now, targets };
+  if (typeof target === 'string') postgresLatencyTargetsCache.set(target, entry);
+  else d1LatencyTargetsCache.set(target, entry);
+  return structuredClone(targets);
+}
+const assigned = (target: LatencyTarget, id: string) => !target.agent_ids.length || target.agent_ids.includes(id);
+const targetAddress = (target: LatencyTarget) => target.protocol === 'icmp' ? target.host : `${target.host.includes(':') ? `[${target.host}]` : target.host}:${target.port}`;
+export const latencyVersion = (target: LatencyTarget) => JSON.stringify([target.protocol, target.host, target.port, target.interval_seconds, target.timeout_ms, target.agent_ids, target.enabled, target.updated_at]);
+
+export async function scheduleLatencyJobs(env: Env, now: number, agentId?: string, loadedTargets?: LatencyTarget[]): Promise<void> {
+  const db = getDB(env), targets = (loadedTargets ?? await loadLatencyTargets(env)).filter(target => target.enabled);
+  if (!targets.length) return;
+  const agents = await db.query<Record<string, unknown>>(hostSQL(db, `SELECT a.id,a.active,a.options_json,m.reported_at,m.report_interval_secs,m.probe_capabilities
+    FROM agents a JOIN machine_live m ON m.agent_id=a.id WHERE a.active=1${agentId ? ' AND a.id=?' : ''}`), agentId ? [agentId] : []);
+  const writes = [];
+  for (const agent of agents) {
+    if (!agentIsOnline(agent.reported_at as number, now, agentStaleAfterSec(agent.report_interval_secs as number)) || parseOptions<{ probe_enabled?: boolean }>(String(agent.options_json)).probe_enabled === false) continue;
+    const capabilities: string[] = JSON.parse(String(agent.probe_capabilities ?? '[]'));
+    for (const target of targets) {
+      if (!assigned(target, String(agent.id)) || !capabilities.includes(`probe_${target.protocol}`)) continue;
+      const scheduled = Math.floor(now / target.interval_seconds) * target.interval_seconds;
+      const run = `latency:${target.id}:${agent.id}:${scheduled}`;
+      writes.push({ sql: hostSQL(db, `INSERT INTO agent_probe_jobs (run_id,monitor_id,agent_id,target,probe_type,method,options_json,expected_status,timeout_ms,interval_sec,scheduled_at,source_version,latency_target_id)
+        VALUES (?,?,?,?,?,'GET','{}','200-299',?,?,?,?,?) ON CONFLICT DO NOTHING`),
+      params: [run, `latency:${target.id}`, agent.id, targetAddress(target), target.protocol, target.timeout_ms, target.interval_seconds, scheduled, latencyVersion(target), target.id] });
+    }
+  }
+  for (let i = 0; i < writes.length; i += 80) await db.commit(writes.slice(i, i + 80));
+}
+
+export async function pollLatencyJobs(env: Env, agent: Agent, now: number, limit = 4): Promise<ProbeJob[]> {
+  if (!agent.active || parseOptions<{ probe_enabled?: boolean }>(agent.options_json).probe_enabled === false) return [];
+  const db = getDB(env), targets = await loadLatencyTargets(env);
+  await scheduleLatencyJobs(env, now, agent.id, targets);
+  const live = await db.queryOne<{ probe_capabilities: string | null }>(hostSQL(db, 'SELECT probe_capabilities FROM machine_live WHERE agent_id=?'), [agent.id]);
+  const capabilities: string[] = JSON.parse(live?.probe_capabilities ?? '[]');
+  const rows = await db.query<Record<string, unknown>>(hostSQL(db, `SELECT * FROM agent_probe_jobs${db.type === 'd1' ? ' INDEXED BY idx_agent_probe_jobs_active' : ''} WHERE agent_id=? AND latency_target_id IS NOT NULL
+    AND scheduled_at<=? AND state IN ('pending', 'leased') AND (state='pending' OR (state='leased' AND lease_until<=?)) ORDER BY scheduled_at,run_id LIMIT 32`), [agent.id, now, now]);
+  const jobs: ProbeJob[] = [];
+  for (const row of rows) {
+    const target = targets.find(t => t.id === row.latency_target_id);
+    if (!target || !target.enabled || !assigned(target, agent.id) || !capabilities.includes(`probe_${target.protocol}`) || latencyVersion(target) !== row.source_version || Number(row.scheduled_at) + Number(row.interval_sec) + 90 < now || Number(row.attempts) >= 3) {
+      await db.execute(hostSQL(db, "UPDATE agent_probe_jobs SET state='expired' WHERE run_id=? AND (state='pending' OR (state='leased' AND lease_until<=?))"), [row.run_id, now]);
+      continue;
+    }
+    if (jobs.length >= limit) break;
+    const lease = crypto.randomUUID(), until = now + Math.ceil(target.timeout_ms / 1000) + 30;
+    const claim = await db.execute(hostSQL(db, `UPDATE agent_probe_jobs SET state='leased',lease_token=?,lease_until=?,attempts=attempts+1
+      WHERE run_id=? AND attempts<3 AND (state='pending' OR (state='leased' AND lease_until<=?))
+      AND EXISTS (SELECT 1 FROM agent_latency_targets t WHERE t.id=latency_target_id AND t.enabled=1 AND t.updated_at=?)`), [lease, until, row.run_id, now, target.updated_at]);
+    if (!claim.rowsAffected) continue;
+    jobs.push({ run_id: String(row.run_id), monitor_id: String(row.monitor_id), target: String(row.target), type: target.protocol,
+      method: 'GET', options: {}, expected_status: '200-299', keyword: null, timeout_ms: target.timeout_ms, addons: {}, lease_token: lease, lease_expires_at: until * 1000 });
+  }
+  return jobs;
+}
+
+export async function submitLatencyResult(env: Env, agent: Agent, job: Record<string, unknown>, input: Record<string, unknown>, now: number): Promise<'accepted' | 'duplicate' | 'invalid' | 'stale'> {
+  const db = getDB(env);
+  const row = await db.queryOne<Record<string, unknown>>(hostSQL(db, 'SELECT * FROM agent_latency_targets WHERE id=?'), [job.latency_target_id]);
+  if (!row) return 'stale';
+  const target = latencyTarget(row);
+  const live = await db.queryOne<{ probe_capabilities: string | null }>(hostSQL(db, 'SELECT probe_capabilities FROM machine_live WHERE agent_id=?'), [agent.id]);
+  if (!(JSON.parse(live?.probe_capabilities ?? '[]') as string[]).includes(`probe_${target.protocol}`)) return 'stale';
+  if (!target.enabled || !assigned(target, agent.id) || latencyVersion(target) !== job.source_version) return 'stale';
+  const observed = Number(input.observed_at);
+  if (observed < Number(job.scheduled_at) - 30 || observed > now + 15 || observed < now - Math.ceil(target.timeout_ms / 1000) - 120 || input.addons && Object.keys(input.addons as object).length) return 'invalid';
+  const result = await db.commit([
+    { sql: hostSQL(db, `UPDATE agent_probe_jobs SET state='completed',observed_at=?,status=?,status_code=?,latency_ms=?,message=?,completed_at=?,consumed_at=?
+      WHERE run_id=? AND agent_id=? AND state='leased' AND lease_token=? AND lease_until>=?
+      AND EXISTS (SELECT 1 FROM agent_latency_targets t WHERE t.id=latency_target_id AND t.enabled=1 AND t.updated_at=?)`),
+      params: [observed, input.status, input.status_code, input.latency_ms, input.message, now, now, input.run_id, agent.id, input.lease_token, now, target.updated_at] },
+    { sql: hostSQL(db, `INSERT INTO agent_latency_samples(id,target_id,agent_id,latency_ms,success,error,checked_at)
+      SELECT run_id,latency_target_id,agent_id,CASE WHEN status=1 THEN latency_ms ELSE NULL END,CASE WHEN status=1 THEN 1 ELSE 0 END,CASE WHEN status=1 THEN NULL ELSE message END,?
+      FROM agent_probe_jobs WHERE run_id=? AND agent_id=? AND state='completed' AND lease_token=? ON CONFLICT(id) DO NOTHING`),
+      params: [new Date(observed * 1000).toISOString(), input.run_id, agent.id, input.lease_token] },
+  ]);
+  if (result[0]) return 'accepted';
+  const current = await db.queryOne<{ state: string; lease_token: string }>(hostSQL(db, 'SELECT state,lease_token FROM agent_probe_jobs WHERE run_id=?'), [input.run_id]);
+  return current?.state === 'completed' && current.lease_token === input.lease_token ? 'duplicate' : 'stale';
+}
+
+export async function latencySummaries(env: Env, ids: string[], publicView: boolean, since?: number, now = Math.floor(Date.now() / 1000)) {
+  const db = getDB(env), targets = (await loadLatencyTargets(env)).filter(t => !publicView || t.enabled && t.is_public);
+  const result = new Map<string, (LatencySummary & { avg_ms?: number | null; p95_ms?: number | null })[]>();
+  if (!ids.length) return result;
+  const nowIso = new Date(now * 1000).toISOString();
+  for (const id of ids) {
+    result.set(id, await Promise.all(targets.filter(t => assigned(t, id)).map(async target => {
+      const sql = `SELECT latency_ms,success,checked_at FROM agent_latency_samples WHERE agent_id=? AND target_id=? AND checked_at<=?${since === undefined
+        ? ' ORDER BY checked_at DESC,id DESC LIMIT 20' : ' AND checked_at>=? ORDER BY checked_at,id'}`;
+      const rows = await db.query<Record<string, unknown>>(hostSQL(db, sql), [id, target.id, nowIso, ...(since === undefined ? [] : [new Date(since * 1000).toISOString()])]);
+      if (since === undefined) rows.reverse();
+      const points: LatencyPoint[] = rows.map(r => ({ checked_at: String(r.checked_at), latency_ms: r.latency_ms == null ? null : Number(r.latency_ms), success: Number(r.success) === 1 }));
+      const summary = latencySummary(points);
+      return { target_id: target.id, name: target.name, protocol: target.protocol, latest_ms: summary.latest_ms, loss_percent: summary.loss_percent, points: summary.points,
+        ...(since === undefined ? {} : { avg_ms: summary.avg_ms, p95_ms: summary.p95_ms }) };
+    })));
+  }
+  return result;
+}
+
+export async function pruneLatency(env: Env, now: number, detailDays: number): Promise<void> {
+  const db = getDB(env);
+  await db.execute(hostSQL(db, 'DELETE FROM agent_latency_samples WHERE checked_at<?'), [new Date((now - detailDays * 86400) * 1000).toISOString()]);
+}

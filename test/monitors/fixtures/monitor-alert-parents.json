@@ -1,0 +1,14 @@
+{
+  "invalid": [null, false, true, 0, 42, [], {}, "", " \t\r\n", "\u00a0\ufeff\u3000"],
+  "graphs": [
+    { "name": "omitted", "id": "a", "parents": { "b": null }, "error": null },
+    { "name": "existing", "id": "a", "parent": "b", "parents": { "b": null }, "error": null },
+    { "name": "missing", "id": "a", "parent": "missing", "parents": {}, "error": "alert_parent_monitor_not_found" },
+    { "name": "exact id", "id": "a", "parent": " b ", "parents": { "b": null }, "error": "alert_parent_monitor_not_found" },
+    { "name": "self", "id": "a", "parent": "a", "parents": {}, "error": "alert_parent_monitor_cycle" },
+    { "name": "two hop", "id": "a", "parent": "b", "parents": { "b": "a" }, "error": "alert_parent_monitor_cycle" },
+    { "name": "three hop", "id": "a", "parent": "b", "parents": { "b": "c", "c": "a" }, "error": "alert_parent_monitor_cycle" },
+    { "name": "upstream cycle", "id": "a", "parent": "b", "parents": { "b": "c", "c": "b" }, "error": "alert_parent_monitor_cycle" },
+    { "name": "multi hop", "id": "a", "parent": "b", "parents": { "b": "c", "c": null }, "error": null }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "builtins": {
+    "agent": {"list":["fleet_summary","world_map","filter_toolbar","server_collection"],"detail":["header_identity","live_gauges","history_charts","billing_quota","outbound_latency","hardware_sensors","containers","network_mounts","system_meta_map"]},
+    "monitor": {"list":["status_banner","maintenance_banner","incidents_timeline","filter_toolbar","monitor_collection","ai_overview"],"detail":["monitor_header","availability_rail","latency_chart","multi_node_probe","http_chain_steps","probe_addons"]},
+    "ai": {"list":["ai_summary","filter_toolbar","ai_channel_collection"],"detail":["ai_model_header","ai_latency_charts","ai_specialized_checks","ai_check_history"]},
+    "admin_agents": {"list":["fleet_stats","region_distribution","agent_table"]},
+    "admin_agent_detail": {"detail":["header_identity","admin_actions","live_gauges","history_charts","billing_quota","outbound_latency","hardware_sensors","containers","network_mounts","system_meta_map"]},
+    "admin_monitors": {"list":["monitor_stats","filter_toolbar","monitor_table"]},
+    "admin_ai": {"list":["ai_stats","ai_channels","ai_models_table"]}
+  },
+  "custom": [
+    {"type":"custom_notice","props":{"title":"Notice","content":"hello","tone":"info","dismissible":true}},
+    {"type":"custom_markdown","props":{"title":"Markdown","content":"# hello","cardStyle":"card"}},
+    {"type":"custom_html","props":{"title":"HTML","html":"<b>hello</b>"}},
+    {"type":"divider","props":{"label":"Section","spacing":"md"}}
+  ],
+  "invalid_configs": [null,[],{},1,{"version":0},{"version":2},{"version":1.5},{"version":"1"},{"version":true},{"version":null},{"version":1,"extra":true},{"version":1,"preset":""},{"version":1,"preset":" "},{"version":1,"preset":null},{"version":1,"preset":3},{"version":1,"list":null},{"version":1,"list":[]},{"version":1,"list":{}},{"version":1,"list":{"blocks":null}},{"version":1,"list":{"blocks":{}}},{"version":1,"list":{"blocks":[],"extra":true}}],
+  "invalid_blocks": [null,[],{},1,{"id":"","type":"divider","visible":true,"props":{}},{"id":" ","type":"divider","visible":true,"props":{}},{"id":7,"type":"divider","visible":true,"props":{}},{"id":"x","type":"unknown","visible":true},{"id":"x","type":"divider","visible":1,"props":{}},{"id":"x","type":"divider","visible":true,"collapsed":null,"props":{}},{"id":"x","type":"divider","visible":true,"collapsed":1,"props":{}},{"id":"x","type":"divider","visible":true,"props":null},{"id":"x","type":"divider","visible":true,"props":[]},{"id":"x","type":"divider","visible":true,"props":"html"},{"id":"x","type":"divider","visible":true,"props":{},"extra":true}],
+  "invalid_props": {
+    "custom_notice":[{}, {"content":""},{"content":null},{"content":7},{"content":"x","title":null},{"content":"x","tone":"neutral"},{"content":"x","tone":null},{"content":"x","dismissible":1},{"content":"x","dismissible":null},{"content":"x","extra":true}],
+    "custom_markdown":[{}, {"content":""},{"content":[]},{"content":"x","cardStyle":"unknown"},{"content":"x","cardStyle":null},{"content":"x","extra":true}],
+    "custom_html":[{}, {"html":""},{"html":false},{"html":"x","title":1},{"html":"x","extra":true}],
+    "divider":[{"label":null},{"label":1},{"spacing":"xl"},{"spacing":null},{"extra":true}]
+  },
+  "boundaries": [
+    {"type":"custom_notice","field":"content","max":2000},
+    {"type":"custom_markdown","field":"content","max":8000},
+    {"type":"custom_html","field":"html","max":8000},
+    {"type":"custom_notice","field":"title","max":120},
+    {"type":"custom_markdown","field":"title","max":120},
+    {"type":"custom_html","field":"title","max":120},
+    {"type":"divider","field":"label","max":80}
+  ],
+  "invalid_requests": [null,[],{},1,{"layouts":null},{"layouts":[]},{"layouts":1},{"layouts":{},"extra":true},{"layouts":{"unknown":{"version":1}}},{"layouts":{"admin_agents":null}},{"layouts":{"admin_agents":{"version":1,"detail":{"blocks":[]}}}},{"layouts":{"admin_agent_detail":{"version":1,"list":{"blocks":[]}}}}]
+}

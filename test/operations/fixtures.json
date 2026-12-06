@@ -1,0 +1,435 @@
+{
+  "validation": [
+    {
+      "name": "defaults",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking"
+      },
+      "error": null
+    },
+    {
+      "name": "resolved unicode",
+      "mode": "create",
+      "input": {
+        "title": "恢复 🚀",
+        "message": "Checking & tracking",
+        "status": "resolved",
+        "impact": "critical",
+        "is_public": true,
+        "monitor_ids": [
+          "m1",
+          "m-2"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "title invalid 2",
+      "mode": "create",
+      "input": {
+        "title": " ",
+        "message": "Checking & tracking"
+      },
+      "error": "invalid_incident_title"
+    },
+    {
+      "name": "title invalid 3",
+      "mode": "create",
+      "input": {
+        "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "message": "Checking & tracking"
+      },
+      "error": "invalid_incident_title"
+    },
+    {
+      "name": "title invalid 4",
+      "mode": "create",
+      "input": {
+        "title": "bad\u0000",
+        "message": "Checking & tracking"
+      },
+      "error": "invalid_incident_title"
+    },
+    {
+      "name": "status invalid 5",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "status": "closed"
+      },
+      "error": "invalid_incident_status"
+    },
+    {
+      "name": "impact invalid 6",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "impact": "severe"
+      },
+      "error": "invalid_incident_impact"
+    },
+    {
+      "name": "is_public invalid 7",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "is_public": 1
+      },
+      "error": "invalid_incident_visibility"
+    },
+    {
+      "name": "monitor_ids invalid 8",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "monitor_ids": [
+          "x",
+          "x"
+        ]
+      },
+      "error": "invalid_incident_monitors"
+    },
+    {
+      "name": "monitor_ids invalid 9",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "monitor_ids": [
+          "<x>"
+        ]
+      },
+      "error": "invalid_incident_monitors"
+    },
+    {
+      "name": "monitor_ids invalid 10",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "monitor_ids": null
+      },
+      "error": "invalid_incident_monitors"
+    },
+    {
+      "name": "message invalid 11",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": " "
+      },
+      "error": "invalid_incident_message"
+    },
+    {
+      "name": "message invalid 12",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "invalid_incident_message"
+    },
+    {
+      "name": "missing message",
+      "mode": "create",
+      "input": {
+        "title": "x"
+      },
+      "error": "invalid_incident_message"
+    },
+    {
+      "name": "unknown field",
+      "mode": "create",
+      "input": {
+        "title": "API <outage>",
+        "message": "Checking & tracking",
+        "legacy": true
+      },
+      "error": "invalid_request"
+    },
+    {
+      "name": "metadata",
+      "mode": "patch",
+      "input": {
+        "title": "New",
+        "impact": "none",
+        "is_public": false,
+        "monitor_ids": []
+      },
+      "error": null
+    },
+    {
+      "name": "status via metadata",
+      "mode": "patch",
+      "input": {
+        "status": "resolved"
+      },
+      "error": "invalid_request"
+    },
+    {
+      "name": "message via metadata",
+      "mode": "patch",
+      "input": {
+        "message": "hidden"
+      },
+      "error": "invalid_request"
+    },
+    {
+      "name": "empty patch",
+      "mode": "patch",
+      "input": {},
+      "error": "invalid_request"
+    },
+    {
+      "name": "timeline",
+      "mode": "update",
+      "input": {
+        "status": "monitoring",
+        "message": "Watching"
+      },
+      "error": null
+    },
+    {
+      "name": "timeline missing status",
+      "mode": "update",
+      "input": {
+        "message": "x"
+      },
+      "error": "invalid_incident_status"
+    },
+    {
+      "name": "timeline unknown field",
+      "mode": "update",
+      "input": {
+        "status": "resolved",
+        "message": "x",
+        "title": "x"
+      },
+      "error": "invalid_request"
+    },
+    {
+      "name": "array",
+      "mode": "create",
+      "input": [],
+      "error": "invalid_request"
+    },
+    {
+      "name": "null",
+      "mode": "create",
+      "input": null,
+      "error": "invalid_request"
+    }
+  ],
+  "badgeQueries": [
+    {
+      "query": "",
+      "metric": "status",
+      "style": "flat"
+    },
+    {
+      "query": "metric=uptime&style=flat-square&label=%3C%26%22%27%3E",
+      "metric": "uptime",
+      "style": "flat-square",
+      "label": "<&\"'>"
+    },
+    {
+      "query": "metric=x",
+      "error": "invalid_badge_metric"
+    },
+    {
+      "query": "style=x",
+      "error": "invalid_badge_style"
+    },
+    {
+      "query": "label=",
+      "error": "invalid_badge_label"
+    },
+    {
+      "query": "label=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "error": "invalid_badge_label"
+    },
+    {
+      "query": "label=%00",
+      "error": "invalid_badge_label"
+    },
+    {
+      "query": "metric=status&metric=uptime",
+      "error": "invalid_request"
+    }
+  ],
+  "badges": [
+    {
+      "label": "service <& \"'> 🚀",
+      "metric": "status",
+      "statuses": [
+        1
+      ],
+      "percentages": [
+        99.5
+      ],
+      "style": "flat",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"236\" height=\"20\" role=\"img\" aria-label=\"service &lt;&amp; &quot;&apos;&gt; 🚀: operational\"><title>service &lt;&amp; &quot;&apos;&gt; 🚀: operational</title><clipPath id=\"r\"><rect width=\"236\" height=\"20\" rx=\"3\"/></clipPath><g clip-path=\"url(#r)\"><path fill=\"#52525b\" d=\"M0 0h139v20H0z\"/><path fill=\"#10b981\" d=\"M139 0h97v20H139z\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\"><text x=\"69.5\" y=\"14\">service &lt;&amp; &quot;&apos;&gt; 🚀</text><text fill=\"#18181b\" x=\"187.5\" y=\"14\">operational</text></g></svg>",
+      "etag": "W/\"polaris-d58240c5\""
+    },
+    {
+      "label": "uptime",
+      "metric": "uptime",
+      "statuses": [
+        0
+      ],
+      "percentages": [
+        99.51,
+        99.5
+      ],
+      "style": "flat-square",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"124\" height=\"20\" role=\"img\" aria-label=\"uptime: 99.51%\"><title>uptime: 99.51%</title><clipPath id=\"r\"><rect width=\"124\" height=\"20\" rx=\"0\"/></clipPath><g clip-path=\"url(#r)\"><path fill=\"#52525b\" d=\"M0 0h62v20H0z\"/><path fill=\"#10b981\" d=\"M62 0h62v20H62z\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\"><text x=\"31\" y=\"14\">uptime</text><text fill=\"#18181b\" x=\"93\" y=\"14\">99.51%</text></g></svg>",
+      "etag": "W/\"polaris-af383777\""
+    },
+    {
+      "label": "status",
+      "metric": "status",
+      "statuses": [],
+      "percentages": [],
+      "style": "flat",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"131\" height=\"20\" role=\"img\" aria-label=\"status: unknown\"><title>status: unknown</title><clipPath id=\"r\"><rect width=\"131\" height=\"20\" rx=\"3\"/></clipPath><g clip-path=\"url(#r)\"><path fill=\"#52525b\" d=\"M0 0h62v20H0z\"/><path fill=\"#71717a\" d=\"M62 0h69v20H62z\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\"><text x=\"31\" y=\"14\">status</text><text fill=\"#ffffff\" x=\"96.5\" y=\"14\">unknown</text></g></svg>",
+      "etag": "W/\"polaris-18e0416a\""
+    },
+    {
+      "label": "status",
+      "metric": "status",
+      "statuses": [
+        1,
+        2,
+        0
+      ],
+      "percentages": [],
+      "style": "flat",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"110\" height=\"20\" role=\"img\" aria-label=\"status: down\"><title>status: down</title><clipPath id=\"r\"><rect width=\"110\" height=\"20\" rx=\"3\"/></clipPath><g clip-path=\"url(#r)\"><path fill=\"#52525b\" d=\"M0 0h62v20H0z\"/><path fill=\"#ef4444\" d=\"M62 0h48v20H62z\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\"><text x=\"31\" y=\"14\">status</text><text fill=\"#18181b\" x=\"86\" y=\"14\">down</text></g></svg>",
+      "etag": "W/\"polaris-24d5d82d\""
+    }
+  ],
+  "metadata": {
+    "title": "Polaris <&>",
+    "description": "Service \"status\"",
+    "origin": "https://status.example",
+    "path": "/api/public/feed.rss"
+  },
+  "incidents": [
+    {
+      "id": "i1",
+      "title": "API <& \"'> 🚀",
+      "status": "resolved",
+      "impact": "major",
+      "is_public": true,
+      "monitor_ids": [
+        "m1"
+      ],
+      "created_at": 1700000000,
+      "updated_at": 1700000060,
+      "resolved_at": 1700000060,
+      "updates": [
+        {
+          "id": "u1",
+          "incident_id": "i1",
+          "status": "investigating",
+          "message": "Investigating <script> & \"quotes\"\nnext",
+          "created_at": 1700000000
+        },
+        {
+          "id": "u2",
+          "incident_id": "i1",
+          "status": "resolved",
+          "message": "Restored & verified",
+          "created_at": 1700000060
+        }
+      ]
+    },
+    {
+      "id": "private",
+      "title": "private-secret",
+      "status": "investigating",
+      "impact": "none",
+      "is_public": false,
+      "monitor_ids": [],
+      "created_at": 1700000200,
+      "updated_at": 1700000200,
+      "resolved_at": null,
+      "updates": [
+        {
+          "id": "secret",
+          "incident_id": "private",
+          "status": "investigating",
+          "message": "private-secret",
+          "created_at": 1700000200
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "monitors": [
+      {
+        "id": "m1",
+        "name": "line\\ \"quoted\"\nnext",
+        "type": "http",
+        "status": 1,
+        "latency": 12.5,
+        "uptime": 0.995
+      },
+      {
+        "id": "m0",
+        "name": "pending",
+        "type": "push",
+        "status": null,
+        "latency": null,
+        "uptime": null
+      }
+    ],
+    "agents": [
+      {
+        "id": "a1",
+        "name": "Host",
+        "online": 1,
+        "cpu_usage": 15.5,
+        "mem_used": 1024,
+        "mem_total": 4096,
+        "disk_used": 100,
+        "disk_total": 1000,
+        "load_1": 0.5,
+        "load_5": null,
+        "load_15": 0
+      },
+      {
+        "id": "a0",
+        "name": "offline",
+        "online": 0,
+        "cpu_usage": 99,
+        "mem_used": 1024,
+        "mem_total": 4096,
+        "disk_used": 100,
+        "disk_total": 1000,
+        "load_1": 0.5,
+        "load_5": null,
+        "load_15": 0
+      }
+    ],
+    "models": [
+      {
+        "id": "ai1",
+        "name": "Model",
+        "channel_id": "c1",
+        "status": 0,
+        "latency": 200,
+        "uptime": 0.5
+      }
+    ]
+  },
+  "prometheus": "# HELP polaris_monitor_status Monitor status: 0 down, 1 up, 2 warning, 4 pending; NaN unknown.\n# TYPE polaris_monitor_status gauge\npolaris_monitor_status{id=\"m0\",name=\"pending\",type=\"push\"} NaN\npolaris_monitor_status{id=\"m1\",name=\"line\\\\ \\\"quoted\\\"\\nnext\",type=\"http\"} 1\n# HELP polaris_monitor_latency_ms Latest monitor latency in milliseconds.\n# TYPE polaris_monitor_latency_ms gauge\npolaris_monitor_latency_ms{id=\"m0\",name=\"pending\",type=\"push\"} NaN\npolaris_monitor_latency_ms{id=\"m1\",name=\"line\\\\ \\\"quoted\\\"\\nnext\",type=\"http\"} 12.5\n# HELP polaris_monitor_uptime_ratio Monitor availability ratio from retained daily observations.\n# TYPE polaris_monitor_uptime_ratio gauge\npolaris_monitor_uptime_ratio{id=\"m0\",name=\"pending\",type=\"push\"} NaN\npolaris_monitor_uptime_ratio{id=\"m1\",name=\"line\\\\ \\\"quoted\\\"\\nnext\",type=\"http\"} 0.995\n# HELP polaris_agent_online Agent online state: 1 online, 0 offline; NaN never reported.\n# TYPE polaris_agent_online gauge\npolaris_agent_online{id=\"a0\",name=\"offline\"} 0\npolaris_agent_online{id=\"a1\",name=\"Host\"} 1\n# HELP polaris_agent_cpu_usage_percent Agent CPU usage in percent.\n# TYPE polaris_agent_cpu_usage_percent gauge\npolaris_agent_cpu_usage_percent{id=\"a1\",name=\"Host\"} 15.5\n# HELP polaris_agent_memory_used_bytes Agent used memory in bytes.\n# TYPE polaris_agent_memory_used_bytes gauge\npolaris_agent_memory_used_bytes{id=\"a1\",name=\"Host\"} 1024\n# HELP polaris_agent_memory_total_bytes Agent total memory in bytes.\n# TYPE polaris_agent_memory_total_bytes gauge\npolaris_agent_memory_total_bytes{id=\"a1\",name=\"Host\"} 4096\n# HELP polaris_agent_disk_used_bytes Agent used disk space in bytes.\n# TYPE polaris_agent_disk_used_bytes gauge\npolaris_agent_disk_used_bytes{id=\"a1\",name=\"Host\"} 100\n# HELP polaris_agent_disk_total_bytes Agent total disk space in bytes.\n# TYPE polaris_agent_disk_total_bytes gauge\npolaris_agent_disk_total_bytes{id=\"a1\",name=\"Host\"} 1000\n# HELP polaris_agent_load_1 Agent one minute load average.\n# TYPE polaris_agent_load_1 gauge\npolaris_agent_load_1{id=\"a1\",name=\"Host\"} 0.5\n# HELP polaris_agent_load_5 Agent five minute load average.\n# TYPE polaris_agent_load_5 gauge\n# HELP polaris_agent_load_15 Agent fifteen minute load average.\n# TYPE polaris_agent_load_15 gauge\npolaris_agent_load_15{id=\"a1\",name=\"Host\"} 0\n# HELP polaris_ai_model_status AI model state: 1 successful, 0 failed; NaN unavailable or stale.\n# TYPE polaris_ai_model_status gauge\npolaris_ai_model_status{channel_id=\"c1\",id=\"ai1\",name=\"Model\"} 0\n# HELP polaris_ai_model_latency_ms Latest AI model latency in milliseconds.\n# TYPE polaris_ai_model_latency_ms gauge\npolaris_ai_model_latency_ms{channel_id=\"c1\",id=\"ai1\",name=\"Model\"} 200\n# HELP polaris_ai_model_uptime_ratio AI model availability ratio from retained observations.\n# TYPE polaris_ai_model_uptime_ratio gauge\npolaris_ai_model_uptime_ratio{channel_id=\"c1\",id=\"ai1\",name=\"Model\"} 0.5\n",
+  "rss": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Polaris &lt;&amp;&gt;</title><link>https://status.example/</link><description>Service &quot;status&quot;</description><lastBuildDate>Tue, 14 Nov 2023 22:14:20 GMT</lastBuildDate><item><guid isPermaLink=\"false\">urn:polaris:incident:i1:update:u2</guid><title>API &lt;&amp; &quot;&apos;&gt; 🚀 — resolved</title><link>https://status.example/#incident-i1</link><description>Restored &amp; verified</description><category>major</category><pubDate>Tue, 14 Nov 2023 22:14:20 GMT</pubDate></item><item><guid isPermaLink=\"false\">urn:polaris:incident:i1:update:u1</guid><title>API &lt;&amp; &quot;&apos;&gt; 🚀 — investigating</title><link>https://status.example/#incident-i1</link><description>Investigating &lt;script&gt; &amp; &quot;quotes&quot;\nnext</description><category>major</category><pubDate>Tue, 14 Nov 2023 22:13:20 GMT</pubDate></item></channel></rss>",
+  "atom": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><id>https://status.example/api/public/feed.atom</id><title>Polaris &lt;&amp;&gt;</title><subtitle>Service &quot;status&quot;</subtitle><link href=\"https://status.example/api/public/feed.atom\" rel=\"self\"/><link href=\"https://status.example/\"/><updated>2023-11-14T22:14:20Z</updated><author><name>Polaris &lt;&amp;&gt;</name></author><entry><id>urn:polaris:incident:i1:update:u2</id><title>API &lt;&amp; &quot;&apos;&gt; 🚀 — resolved</title><link href=\"https://status.example/#incident-i1\"/><published>2023-11-14T22:14:20Z</published><updated>2023-11-14T22:14:20Z</updated><category term=\"major\"/><content type=\"text\">Restored &amp; verified</content></entry><entry><id>urn:polaris:incident:i1:update:u1</id><title>API &lt;&amp; &quot;&apos;&gt; 🚀 — investigating</title><link href=\"https://status.example/#incident-i1\"/><published>2023-11-14T22:13:20Z</published><updated>2023-11-14T22:14:20Z</updated><category term=\"major\"/><content type=\"text\">Investigating &lt;script&gt; &amp; &quot;quotes&quot;\nnext</content></entry></feed>"
+}

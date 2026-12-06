@@ -1,0 +1,189 @@
+[
+  {
+    "type": "http",
+    "target": "https://example.com",
+    "options": {
+      "headers": {
+        "X-Probe": "yes"
+      },
+      "body": "probe"
+    },
+    "result": {}
+  },
+  {
+    "type": "tcp",
+    "target": "example.com:80",
+    "options": {},
+    "result": {}
+  },
+  {
+    "type": "udp",
+    "target": "example.com:53",
+    "options": {
+      "send": "ping",
+      "expect": "pong",
+      "encoding": "text"
+    },
+    "result": {}
+  },
+  {
+    "type": "icmp",
+    "target": "example.com",
+    "options": {},
+    "result": {}
+  },
+  {
+    "type": "dns",
+    "target": "example.com",
+    "options": {
+      "dns": {
+        "recordType": "TXT",
+        "resolver": "https://cloudflare-dns.com/dns-query",
+        "expected": "ready"
+      }
+    },
+    "result": {
+      "records": [
+        "ready",
+        "second"
+      ]
+    }
+  },
+  {
+    "type": "tls",
+    "target": "example.com:443",
+    "options": {
+      "serverName": "example.com"
+    },
+    "result": {
+      "days_left": -1.5
+    }
+  },
+  {
+    "type": "websocket",
+    "target": "wss://example.com/socket",
+    "options": {
+      "headers": {
+        "X-Probe": "yes"
+      },
+      "send": "ping",
+      "expect": "pong"
+    },
+    "result": {}
+  },
+  {
+    "type": "http_chain",
+    "target": "https://example.com/start",
+    "options": {
+      "steps": [
+        {
+          "name": "Start",
+          "method": "GET",
+          "url": "https://example.com/start",
+          "headers": {
+            "X-Probe": "yes"
+          },
+          "extract": [
+            {
+              "name": "id",
+              "source": "json",
+              "path": "id"
+            }
+          ]
+        },
+        {
+          "method": "POST",
+          "url": "https://example.com/end",
+          "body": "{{id}}"
+        }
+      ],
+      "stepTimeoutMs": 3000,
+      "maxLatencyMs": 5000
+    },
+    "result": {
+      "steps": [
+        {
+          "index": 1,
+          "name": "Start",
+          "ok": true,
+          "statusCode": 200,
+          "latencyMs": 12,
+          "message": ""
+        },
+        {
+          "index": 2,
+          "name": "Step 2",
+          "ok": true,
+          "statusCode": 201,
+          "latencyMs": 13,
+          "message": ""
+        }
+      ]
+    }
+  },
+  {
+    "type": "redis",
+    "target": "example.com:6379",
+    "options": {
+      "username": "probe",
+      "password": "probe-value",
+      "tls": true,
+      "serverName": "example.com"
+    },
+    "result": {}
+  },
+  {
+    "type": "postgres",
+    "target": "example.com:5432",
+    "options": {
+      "user": "probe",
+      "database": "health",
+      "tls": true
+    },
+    "result": {}
+  },
+  {
+    "type": "mysql",
+    "target": "example.com:3306",
+    "options": {
+      "tls": true
+    },
+    "result": {}
+  },
+  {
+    "type": "grpc",
+    "target": "example.com:443",
+    "options": {
+      "service": "health",
+      "tls": true
+    },
+    "result": {}
+  },
+  {
+    "type": "smtp",
+    "target": "example.com:587",
+    "options": {
+      "starttls": true
+    },
+    "result": {}
+  },
+  {
+    "type": "imap",
+    "target": "example.com:143",
+    "options": {
+      "starttls": true
+    },
+    "result": {}
+  },
+  {
+    "type": "mqtt",
+    "target": "example.com:8883",
+    "options": {
+      "clientId": "probe",
+      "username": "probe",
+      "password": "probe-value",
+      "tls": true
+    },
+    "result": {}
+  }
+]

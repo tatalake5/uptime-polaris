@@ -1,0 +1,6 @@
+[
+  "probe_http", "probe_tcp", "probe_udp", "probe_ssl", "probe_domain", "probe_dns",
+  "probe_http_chain", "probe_redis", "probe_postgres", "probe_mysql", "probe_grpc",
+  "probe_smtp", "probe_imap", "probe_mqtt", "probe_tls", "probe_websocket",
+  "commands", "config_v1", "probe_icmp"
+]

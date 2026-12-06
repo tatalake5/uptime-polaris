@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-color-mode="system" data-grid-style="hairline" data-layout="grid" data-density="normal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-target="monitor">
+    <main class="shell" id="layout-root">
+      <section class="block block-masthead" data-block-type="masthead">
+        <div class="masthead-top">
+          <span class="kicker" id="brand-kicker">POLARIS / LIVE STATUS</span>
+          <div class="masthead-actions">
+            <span class="sync-stamp" id="updated">SYNCING</span>
+            <button id="refresh" class="btn-swiss" type="button">REFRESH</button>
+          </div>
+        </div>
+        <div class="block-body masthead-grid">
+          <div class="masthead-title-col">
+            <h1 id="title">Status</h1>
+            <p id="description" class="lede"></p>
+          </div>
+          <div class="masthead-seal-col">
+            <div class="status-seal" id="overall-seal" data-state="unknown">
+              <span class="seal-dot" aria-hidden="true"></span>
+              <span class="seal-text" id="overall">LOADING</span>
+            </div>
+            <p class="seal-meta" id="overall-meta">Checking live probes…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block block-kpi" data-block-type="kpi_strip">
+        <div class="section-bar">
+          <div class="section-bar-left">
+            <span class="sec-index">01 /</span>
+            <span class="sec-label">OVERVIEW</span>
+          </div>
+          <button type="button" class="collapse-btn" data-collapse-toggle aria-expanded="true">−</button>
+        </div>
+        <div class="block-body">
+          <div id="kpi-grid" class="kpi-grid"></div>
+        </div>
+      </section>
+
+      <section class="block block-filter" data-block-type="filter_bar">
+        <div class="section-bar">
+          <div class="section-bar-left">
+            <span class="sec-index">02 /</span>
+            <span class="sec-label">FILTER</span>
+          </div>
+          <div class="section-bar-right">
+            <span class="filter-count" id="filter-count">0 ITEMS</span>
+            <button type="button" class="collapse-btn" data-collapse-toggle aria-expanded="true">−</button>
+          </div>
+        </div>
+        <div class="block-body filter-row">
+          <label class="search-field" for="search-input">
+            <span class="search-prefix">FIND</span>
+            <input id="search-input" type="search" placeholder="Filter by monitor name or group…" autocomplete="off" />
+          </label>
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter by status"></div>
+        </div>
+      </section>
+
+      <section class="block block-items" data-block-type="items_grid">
+        <div class="section-bar">
+          <div class="section-bar-left">
+            <span class="sec-index">03 /</span>
+            <span class="sec-label">MONITORS</span>
+          </div>
+          <div class="section-bar-right">
+            <span class="sec-meta" id="items-meta"></span>
+            <button type="button" class="collapse-btn" data-collapse-toggle aria-expanded="true">−</button>
+          </div>
+        </div>
+        <div class="block-body">
+          <div id="list" class="items-container"></div>
+        </div>
+      </section>
+
+      <section class="block block-colophon" data-block-type="colophon">
+        <div class="section-bar">
+          <div class="section-bar-left">
+            <span class="sec-index">04 /</span>
+            <span class="sec-label">COLOPHON</span>
+          </div>
+          <button type="button" class="collapse-btn" data-collapse-toggle aria-expanded="true">−</button>
+        </div>
+        <div class="block-body colophon-body">
+          <div id="custom-content" class="custom-content"></div>
+          <div id="footer-note" class="footer-note" hidden></div>
+          <div class="colophon-meta">
+            <span>UPTIME POLARIS · SWISS GRID EDITION</span>
+            <span id="colophon-stamp">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>

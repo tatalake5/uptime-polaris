@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import postgres from 'postgres';
+import { readFileSync, readdirSync } from 'node:fs';
+import { api } from '../../backends/worker/src/api';
+import { checkHostAlerts } from '../../backends/worker/src/lib/agent/host-monitor';
+import { withDBScope } from '../../backends/worker/src/lib/db/factory';
+import { pollLatencyJobs, pruneLatency } from '../../backends/worker/src/lib/agent/latency';
+import { submitAgentProbeResult, pruneAgentProbeJobs } from '../../backends/worker/src/lib/agent/probes';
+import { dispatchRpc } from '../../backends/worker/src/lib/agent/report';
+import type { Env, Agent } from '../../backends/worker/src/types';
+
+const base = process.env.POLARIS_TEST_POSTGRES_URL!;
+assert.equal(new URL(base).hostname, '127.0.0.1');
+const admin = postgres(base, { max: 1, onnotice() {} });
+const name = `host_worker_${crypto.randomUUID().replaceAll('-', '')}`;
+await admin.unsafe(`CREATE DATABASE ${name}`);
+const url = new URL(base); url.pathname = `/${name}`;
+const sql = postgres(url.toString(), { max: 1, onnotice() {} });
+const kv = new Map<string, string>();
+const env = { DATABASE_TYPE: 'postgres', DATABASE_URL: url.toString(), ADMIN_TOKEN: 'host-fixture',
+  CONFIG: { async get(key: string, mode?: string) { const value = kv.get(key) ?? null; return mode === 'json' && value ? JSON.parse(value) : value; }, async put(key: string, value: string) { kv.set(key, value); }, async delete(key: string) { kv.delete(key); } }, UPTIME: { writeDataPoint() {} } } as unknown as Env;
+const ctx = { waitUntil(promise: Promise<unknown>) { void promise.catch(() => {}); }, passThroughOnException() {} } as ExecutionContext;
+async function request(path: string, method = 'GET', body?: unknown, status = 200, auth = true) {
+  const response = await api.fetch(new Request('http://localhost' + path, { method, headers: { ...(auth ? { authorization: 'Bearer ' + env.ADMIN_TOKEN } : {}), 'content-type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }), env, ctx);
+  const result = await response.json() as any; assert.equal(response.status, status, JSON.stringify(result)); return result;
+}
+try {
+  for (const file of readdirSync('database/schema/postgres').filter(file => file.endsWith('.postgres.sql')).sort()) {
+    await sql.unsafe(readFileSync(`database/schema/postgres/${file}`, 'utf8'));
+    await sql`INSERT INTO schema_migrations(name,applied_at) VALUES(${file},1)`;
+  }
+  await sql.unsafe(readFileSync('database/schema/postgres/0042_host_monitor.postgres.sql', 'utf8'));
+  const presentation = await request('/api/admin/presentation');
+  await request('/api/admin/presentation', 'PUT', { config: { ...presentation.config, agentEnabled: true }, revision: presentation.revision });
+  const { id, token } = await request('/api/admin/agents', 'POST', { name: 'Postgres host' }, 201);
+  const now = Math.floor(Date.now() / 1000);
+  await request(`/api/admin/agents/${id}`, 'PATCH', { billing_amount: 0, billing_cycle: 'free', billing_expires_at: new Date(now * 1000).toISOString(), billing_alert_days: 1, traffic_quota_bytes: 100, traffic_alert_percent: 80 });
+  const agent = (await sql`SELECT * FROM agents WHERE id=${id}`)[0] as unknown as Agent;
+  await withDBScope(env, async scoped => {
+    await dispatchRpc(scoped, agent, { jsonrpc: '2.0', id: 1, method: 'basicReport', params: { name: 'Host', os: 'linux', arch: 'x86_64', kernel: '', cpu_model: '', cpu_cores: 1, mem_total: 100, version: '1.0.0', publicIp: '192.0.2.1', publicIpv6: '2001:db8::1', transport: 'http', report_interval_secs: 60, capabilities: ['probe_tcp','probe_icmp'] } });
+    for (const [observed_at, totalUp, totalDown] of [[now-5,100,200],[now-4,150,280],[now-3,10,20],[now-3,999,999],[now-4,999,999]]) {
+      await dispatchRpc(scoped, agent, { jsonrpc: '2.0', id: 1, method: 'report', params: { observed_at, summaries: [], interfaces: null, mounts: null, message: '', cpu: { usage: 5 }, ram: { total: 100, used: 10 }, swap: { total: 0, used: 0 }, load: { load1: 0, load5: 0, load15: 0 }, disk: { total: 100, used: 10 }, network: { up: 0, down: 0, totalUp, totalDown }, connections: { tcp: 0, udp: 0 }, uptime: 1, process: 1 } });
+    }
+  });
+  const detail = await request(`/api/admin/agents/${id}/detail`);
+  assert.equal(detail.agent.traffic_tx_bytes, 60); assert.equal(detail.agent.traffic_rx_bytes, 100); assert.equal(detail.agent.has_ipv6, true);
+  const publicRow = await request(`/api/public/agents/${id}`, 'GET', undefined, 200, false);
+  assert.doesNotMatch(JSON.stringify(publicRow), /billing_amount|192\.0\.2\.1|2001:db8::1/);
+  const presetPath = '/api/admin/agent-latency-presets';
+  await request(presetPath, 'GET', undefined, 401, false);
+  await request(presetPath, 'PUT', { presets: [] }, 401, false);
+  assert.deepEqual(await request(presetPath), { presets: [] });
+  const preset = { name: 'Postgres template', protocol: 'tcp', host: 'example.com', port: 443 };
+  const library = await request(presetPath, 'PUT', { presets: [preset, { ...preset, id: '' }] });
+  assert.equal(library.presets.length, 2);
+  assert.notEqual(library.presets[0].id, library.presets[1].id);
+  assert.deepEqual(await request(presetPath), library);
+  assert.deepEqual(JSON.parse(kv.get('agent_latency_presets')!), library.presets);
+  assert.equal((await request(presetPath, 'PUT', { presets: [library.presets[0], library.presets[0]] }, 400)).error, 'duplicate_latency_preset_id');
+  const updatedPreset = { ...library.presets[0], name: 'Updated Postgres template', protocol: 'icmp', port: null, is_public: false };
+  assert.deepEqual(await request(presetPath, 'PUT', { presets: [updatedPreset] }), { presets: [updatedPreset] });
+  assert.deepEqual(await request(presetPath), { presets: [updatedPreset] });
+  assert.doesNotMatch(JSON.stringify(await request('/api/admin/settings')), /agent_latency_presets/);
+  assert.equal((await request('/api/admin/settings', 'PUT', { agent_latency_presets: [] }, 400)).error, 'invalid_settings');
+  assert.deepEqual((await request(`/api/public/agent/jobs/${token}`, 'GET', undefined, 200, false)).jobs, []);
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM agent_latency_targets`)[0].n), 0);
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM agent_probe_jobs`)[0].n), 0);
+  const { target } = await request('/api/admin/agent-latency-targets', 'POST', { name: 'Postgres edge', protocol: 'tcp', host: 'example.com', port: 443, agent_ids: [id] }, 201);
+  await withDBScope(env, async scoped => {
+    const [first, second] = await Promise.all([pollLatencyJobs(scoped, agent, now), pollLatencyJobs(scoped, agent, now)]);
+    const jobs = [...first, ...second]; assert.equal(jobs.length, 1); const job = jobs[0];
+    const input = { run_id: job.run_id, lease_token: job.lease_token, observed_at: now, status: 1, latency_ms: 20, status_code: 0, message: '', addons: {} };
+    const replies = await Promise.all([submitAgentProbeResult(scoped, agent, input, now), submitAgentProbeResult(scoped, agent, input, now)]);
+    assert.deepEqual(replies.sort(), ['accepted','duplicate']);
+    await pruneAgentProbeJobs(scoped, now);
+  });
+  const series = await request(`/api/public/agents/${id}/latency?range=7d`, 'GET', undefined, 200, false);
+  assert.equal(series.targets[0].p95_ms, 20); assert.equal(series.targets[0].points.length, 1);
+  await sql`INSERT INTO notifications(id,name,type,config_json,active,created_at,updated_at) VALUES ('notify','Notify','webhook','{}',1,${now},${now})`;
+  await withDBScope(env, async scoped => { await Promise.all([checkHostAlerts(scoped,now),checkHostAlerts(scoped,now)]); await checkHostAlerts(scoped,now+1); });
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM pending_notifications`)[0].n), 2);
+  await sql`INSERT INTO agent_latency_samples(id,target_id,agent_id,latency_ms,success,checked_at) VALUES ('old',${target.id},${id},1,1,${new Date((now-8*86400)*1000).toISOString()})`;
+  await withDBScope(env, async scoped => { await pruneLatency(scoped,now,7); });
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM agent_latency_samples`)[0].n), 1);
+  await request(`/api/admin/agent-latency-targets/${target.id}`, 'DELETE');
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM agent_latency_samples`)[0].n), 0);
+  assert.equal(Number((await sql`SELECT COUNT(*) AS n FROM agent_probe_jobs`)[0].n), 0);
+  console.log('PASS Worker PostgreSQL host migration, API, traffic, leases, concurrency, alerts and retention');
+} finally {
+  await sql.end(); await admin.unsafe(`DROP DATABASE ${name} WITH (FORCE)`); await admin.end();
+}

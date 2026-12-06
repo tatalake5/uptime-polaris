@@ -1,0 +1,2862 @@
+{
+  "validation": [
+    {
+      "name": "two steps",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "five steps",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/0"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/1"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/2"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/3"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "step count 0",
+      "options": {
+        "steps": []
+      },
+      "error": "http_chain_steps_invalid"
+    },
+    {
+      "name": "step count 1",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          }
+        ]
+      },
+      "error": "http_chain_steps_invalid"
+    },
+    {
+      "name": "step count 6",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          }
+        ]
+      },
+      "error": "http_chain_steps_invalid"
+    },
+    {
+      "name": "steps non array",
+      "options": {
+        "steps": {}
+      },
+      "error": "http_chain_steps_invalid"
+    },
+    {
+      "name": "steps absent",
+      "options": {},
+      "error": "http_chain_steps_invalid"
+    },
+    {
+      "name": "unexpectedtrue",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "unexpected": true
+      },
+      "error": "http_chain_options_invalid"
+    },
+    {
+      "name": "check_sources[]",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "check_consensus\"majority\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "check_source{\"type\":\"agent\",\"agent_id\":\"unknown\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "check_source": {
+          "type": "agent",
+          "agent_id": "unknown"
+        }
+      },
+      "error": "http_chain_source_unsupported"
+    },
+    {
+      "name": "check_sourcenull",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "check_source": null
+      },
+      "error": "http_chain_source_unsupported"
+    },
+    {
+      "name": "stepTimeoutMs99",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 99
+      },
+      "error": "http_chain_step_timeout_invalid"
+    },
+    {
+      "name": "stepTimeoutMs60001",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 60001
+      },
+      "error": "http_chain_step_timeout_invalid"
+    },
+    {
+      "name": "stepTimeoutMsnull",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": null
+      },
+      "error": "http_chain_step_timeout_invalid"
+    },
+    {
+      "name": "stepTimeoutMs1.1",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 1.1
+      },
+      "error": "http_chain_step_timeout_invalid"
+    },
+    {
+      "name": "maxLatencyMs0",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "maxLatencyMs": 0
+      },
+      "error": "http_chain_max_latency_invalid"
+    },
+    {
+      "name": "maxLatencyMsnull",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "maxLatencyMs": null
+      },
+      "error": "http_chain_max_latency_invalid"
+    },
+    {
+      "name": "maxLatencyMs\"100\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "maxLatencyMs": "100"
+      },
+      "error": "http_chain_max_latency_invalid"
+    },
+    {
+      "name": "extratrue",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extra": true
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_step_invalid"
+    },
+    {
+      "name": "name\"\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": ""
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_name_invalid"
+    },
+    {
+      "name": "name\"a\\nb\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": "a\nb"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_name_invalid"
+    },
+    {
+      "name": "name\" a\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": " a"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_name_invalid"
+    },
+    {
+      "name": "name\"{{token}}\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": "{{token}}"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_name_invalid"
+    },
+    {
+      "name": "name\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_name_invalid"
+    },
+    {
+      "name": "method\"OPTIONS\"",
+      "options": {
+        "steps": [
+          {
+            "method": "OPTIONS",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_method_invalid"
+    },
+    {
+      "name": "method\"get\"",
+      "options": {
+        "steps": [
+          {
+            "method": "get",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_method_invalid"
+    },
+    {
+      "name": "body\"\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "body": ""
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_body_invalid"
+    },
+    {
+      "name": "body{}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "body": {}
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_body_invalid"
+    },
+    {
+      "name": "headers{\"Bad Name\":\"x\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Bad Name": "x"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "headers{\"Host\":\"x\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Host": "x"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "headers{\"Connection\":\"keep-alive\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Connection": "keep-alive"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "headers{\"x\":\"\\r\\nx\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "x": "\r\nx"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "headers{\"x\":\"a\",\"X\":\"b\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "x": "a",
+              "X": "b"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "headers{\"x\":3}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "x": 3
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "expected_status\"299-200\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": "299-200"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_expected_status_invalid"
+    },
+    {
+      "name": "expected_statusnull",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": null
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_expected_status_invalid"
+    },
+    {
+      "name": "expected_status\"200,301\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": "200,301"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_expected_status_invalid"
+    },
+    {
+      "name": "expected_status99",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": 99
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_expected_status_invalid"
+    },
+    {
+      "name": "keywordnull",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "keyword": null
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_keyword_invalid"
+    },
+    {
+      "name": "keyword\"{{token}}\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "keyword": "{{token}}"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_keyword_invalid"
+    },
+    {
+      "name": "url\"ftp://example.com\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "ftp://example.com"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://user:pass@example.com\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://user:pass@example.com"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://example.com/#fragment\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/#fragment"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://example.com/%xz\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/%xz"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://127.1\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://127.1"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://2130706433\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://2130706433"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "url\"https://example.com/{{bad\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/{{bad"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_template_invalid"
+    },
+    {
+      "name": "url\"https://example.com/{{wrong-name}}\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/{{wrong-name}}"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_template_invalid"
+    },
+    {
+      "name": "url\"https://example.com/{{undefined}}\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/{{undefined}}"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_variable_undefined"
+    },
+    {
+      "name": "extract{}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": {}
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_invalid"
+    },
+    {
+      "name": "extract name\"1bad\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "1bad",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_variable_invalid"
+    },
+    {
+      "name": "extract name\"constructor\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "constructor",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_variable_invalid"
+    },
+    {
+      "name": "extract path\"a..b\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "a..b"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "extract path\"items[0].id\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "items[0].id"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "extract path\"__proto__.token\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "__proto__.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "extract path\"items.01.id\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "items.01.id"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "extract source\"xml\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "xml",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_invalid"
+    },
+    {
+      "name": "extract secret\"yes\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token",
+                "secret": "yes"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_invalid"
+    },
+    {
+      "name": "extract extratrue",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token",
+                "extra": true
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_invalid"
+    },
+    {
+      "name": "duplicate variable",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "id",
+                "source": "json",
+                "path": "id"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end",
+            "extract": [
+              {
+                "name": "id",
+                "source": "header",
+                "path": "X-ID"
+              }
+            ]
+          }
+        ]
+      },
+      "error": "http_chain_variable_duplicate"
+    },
+    {
+      "name": "same step reference",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Authorization": "Bearer {{token}}"
+            },
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_variable_undefined"
+    },
+    {
+      "name": "forward reference",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start/{{token}}"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          }
+        ]
+      },
+      "error": "http_chain_variable_undefined"
+    },
+    {
+      "name": "header path invalid",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "header",
+                "path": "x bad"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "valid statuses",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": 201
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end",
+            "expected_status": "2xx"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "valid interpolation",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              },
+              {
+                "name": "id",
+                "source": "json",
+                "path": "items.0.id"
+              }
+            ]
+          },
+          {
+            "method": "POST",
+            "url": "https://example.com/{{id}}",
+            "headers": {
+              "Authorization": "Bearer {{token}}"
+            },
+            "body": "{{token}}"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "3 steps",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "4 steps",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "URL https://example.com:0",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com:0"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://example.com:65536",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com:65536"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://example.com:",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com:"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://%65xample.com",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://%65xample.com"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://0x7f000001",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://0x7f000001"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://127.00.0.1",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://127.00.0.1"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://example.com/a b",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/a b"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "URL https://example.com/?x=%xz",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/?x=%xz"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    },
+    {
+      "name": "strict method[\"GET\"]",
+      "options": {
+        "steps": [
+          {
+            "method": [
+              "GET"
+            ],
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_method_invalid"
+    },
+    {
+      "name": "strict headers{\"x\\n\":\"value\"}",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "x\n": "value"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_headers_invalid"
+    },
+    {
+      "name": "strict expected_status\"200\\n\"",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "expected_status": "200\n"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_expected_status_invalid"
+    },
+    {
+      "name": "strict extract[{\"name\":\"token\\n\",\"source\":\"json\",\"path\":\"token\"}]",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token\n",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_variable_invalid"
+    },
+    {
+      "name": "strict extract[{\"name\":\"token\",\"source\":[\"json\"],\"path\":\"token\"}]",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": [
+                  "json"
+                ],
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_invalid"
+    },
+    {
+      "name": "strict extract[{\"name\":\"token\",\"source\":\"header\",\"path\":\"x\\n\"}]",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "header",
+                "path": "x\n"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "strict extract[{\"name\":\"token\",\"source\":\"json\",\"path\":\"token\\n\"}]",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token\n"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_extract_path_invalid"
+    },
+    {
+      "name": "invalid punycode",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://xn--a.com"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "error": "http_chain_url_invalid"
+    }
+  ],
+  "fields": [
+    {
+      "target": "",
+      "error": "http_chain_target_invalid"
+    },
+    {
+      "target": "https://example.com/wrong",
+      "error": "http_chain_target_invalid"
+    },
+    {
+      "method": "POST",
+      "error": "http_chain_transport_invalid"
+    },
+    {
+      "expected_status": "201",
+      "error": "http_chain_transport_invalid"
+    },
+    {
+      "keyword": "",
+      "error": "http_chain_transport_invalid"
+    },
+    {
+      "check_ssl": true,
+      "error": "http_chain_addons_unsupported"
+    },
+    {
+      "check_domain": 1,
+      "error": "http_chain_addons_unsupported"
+    },
+    {
+      "check_dns": 1,
+      "error": "http_chain_addons_unsupported"
+    },
+    {
+      "check_ssl": null,
+      "error": "http_chain_addons_unsupported"
+    },
+    {
+      "target": null,
+      "error": "http_chain_target_invalid"
+    },
+    {
+      "method": null,
+      "error": "http_chain_transport_invalid"
+    },
+    {
+      "timeout_ms": 999,
+      "error": "timeout_ms_invalid"
+    },
+    {
+      "timeout_ms": 60001,
+      "error": "timeout_ms_invalid"
+    },
+    {
+      "interval_sec": 59,
+      "error": "interval_sec_invalid"
+    }
+  ],
+  "execution": [
+    {
+      "name": "two steps",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {},
+        {}
+      ],
+      "status": 1,
+      "message": ""
+    },
+    {
+      "name": "cross step JSON array header redaction",
+      "options": {
+        "steps": [
+          {
+            "name": "login",
+            "method": "POST",
+            "url": "https://example.com/login",
+            "body": "{\"user\":\"polaris\"}",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token",
+                "secret": true
+              },
+              {
+                "name": "id",
+                "source": "json",
+                "path": "items.0.id",
+                "secret": false
+              },
+              {
+                "name": "session",
+                "source": "header",
+                "path": "x-SeSsIoN"
+              }
+            ]
+          },
+          {
+            "name": "access-token-123",
+            "method": "PUT",
+            "url": "https://example.com/items/{{id}}",
+            "headers": {
+              "Authorization": "Bearer {{token}}",
+              "Cookie": "session={{session}}"
+            },
+            "body": "{\"token\":\"{{token}}\"}",
+            "expected_status": 201
+          },
+          {
+            "name": "verify",
+            "method": "GET",
+            "url": "https://example.com/end",
+            "expected_status": "2xx",
+            "keyword": "healthy"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{\"token\":\"access-token-123\"},\"items\":[{\"id\":42}]}",
+          "headers": {
+            "X-Session": "session-value-456"
+          }
+        },
+        {
+          "status": 201,
+          "expect": {
+            "url": "https://example.com/items/42",
+            "method": "PUT",
+            "headers": {
+              "authorization": "Bearer access-token-123",
+              "cookie": "session=session-value-456"
+            },
+            "body": "{\"token\":\"access-token-123\"}"
+          }
+        },
+        {
+          "body": "healthy"
+        }
+      ],
+      "status": 1,
+      "message": "",
+      "redactedNames": {
+        "2": "[REDACTED]"
+      },
+      "secrets": [
+        "access-token-123",
+        "session-value-456"
+      ]
+    },
+    {
+      "name": "five methods",
+      "options": {
+        "steps": [
+          {
+            "method": "POST",
+            "url": "https://example.com/0",
+            "expected_status": "200-299",
+            "body": "request"
+          },
+          {
+            "method": "PUT",
+            "url": "https://example.com/1",
+            "expected_status": "200-299",
+            "body": "request"
+          },
+          {
+            "method": "PATCH",
+            "url": "https://example.com/2",
+            "expected_status": "200-299",
+            "body": "request"
+          },
+          {
+            "method": "DELETE",
+            "url": "https://example.com/3",
+            "expected_status": "200-299",
+            "body": "request"
+          },
+          {
+            "method": "HEAD",
+            "url": "https://example.com/4",
+            "expected_status": "200-299"
+          }
+        ]
+      },
+      "responses": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "status": 1,
+      "message": ""
+    },
+    {
+      "name": "middle failure",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/never"
+          }
+        ]
+      },
+      "responses": [
+        {},
+        {
+          "status": 503
+        }
+      ],
+      "status": 0,
+      "message": "step 2: unexpected HTTP status 503"
+    },
+    {
+      "name": "missing JSON path",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{}}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "missing array index",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "items.0.id"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"items\":[]}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "object extraction",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{\"token\":{}}}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "null extraction",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{\"token\":null}}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "unsafe number",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{\"token\":9007199254740992}}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "decimal extraction",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "data.token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"data\":{\"token\":1.25}}"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "missing header",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "header",
+                "path": "x-token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {}
+      ],
+      "status": 0,
+      "message": "step 1: variable extraction failed"
+    },
+    {
+      "name": "bad JSON",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "invalid"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: response is not JSON"
+    },
+    {
+      "name": "header injection",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end",
+            "headers": {
+              "Authorization": "{{token}}"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"token\":\"first\\r\\nInjected: true\"}"
+        }
+      ],
+      "status": 0,
+      "message": "step 2: invalid request headers"
+    },
+    {
+      "name": "SSRF http://127.0.0.1/private",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://127.0.0.1/private"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "SSRF http://169.254.169.254/latest",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://169.254.169.254/latest"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "SSRF http://[::1]/",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://[::1]/"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "SSRF http://[::ffff:127.0.0.1]/",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://[::ffff:127.0.0.1]/"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "SSRF http://localhost/",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://localhost/"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "SSRF http://private.internal/",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "http://private.internal/"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "interpolated SSRF",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "next",
+                "source": "json",
+                "path": "next"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "{{next}}"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"next\":\"http://169.254.169.254/latest\"}"
+        }
+      ],
+      "status": 0,
+      "message": "step 2: destination blocked"
+    },
+    {
+      "name": "private redirect",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "https://127.0.0.1/private"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: destination blocked"
+    },
+    {
+      "name": "cross origin redirect strips headers",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Authorization": "Bearer static-key-789",
+              "Cookie": "session=cookie-value-789",
+              "X-API-Key": "api-key-789",
+              "X-Custom": "custom"
+            },
+            "name": "static-key-789 cookie-value-789 api-key-789"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "https://other.com/next",
+            "Set-Cookie": "session=response-cookie-789"
+          }
+        },
+        {
+          "expect": {
+            "url": "https://other.com/next",
+            "absentHeaders": [
+              "authorization",
+              "cookie",
+              "x-api-key",
+              "x-custom"
+            ]
+          }
+        },
+        {}
+      ],
+      "status": 1,
+      "message": "",
+      "secrets": [
+        "static-key-789",
+        "cookie-value-789",
+        "api-key-789",
+        "response-cookie-789"
+      ],
+      "redactedNames": {
+        "1": "[REDACTED] [REDACTED] [REDACTED]"
+      }
+    },
+    {
+      "name": "cross origin redirect body blocked",
+      "options": {
+        "steps": [
+          {
+            "method": "POST",
+            "url": "https://example.com/start",
+            "body": "secret-body"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 307,
+          "headers": {
+            "location": "https://other.com/next"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    },
+    {
+      "name": "downgrade blocked",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "http://example.com/end"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    },
+    {
+      "name": "redirect cap",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "/loop"
+          }
+        },
+        {
+          "status": 302,
+          "headers": {
+            "location": "/loop"
+          }
+        },
+        {
+          "status": 302,
+          "headers": {
+            "location": "/loop"
+          }
+        },
+        {
+          "status": 302,
+          "headers": {
+            "location": "/loop"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    },
+    {
+      "name": "upstream exception sanitized",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"token\":\"private-value-001\"}"
+        },
+        {
+          "error": "Authorization: Bearer private-value-001"
+        }
+      ],
+      "status": 0,
+      "message": "step 2: request failed",
+      "secrets": [
+        "private-value-001"
+      ]
+    },
+    {
+      "name": "body cap",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "repeat": 1048577
+        }
+      ],
+      "status": 0,
+      "message": "step 1: response body too large"
+    },
+    {
+      "name": "keyword failure sanitized",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "keyword": "private-keyword"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "no match"
+        }
+      ],
+      "status": 0,
+      "message": "step 1: response keyword missing",
+      "secrets": [
+        "private-keyword"
+      ]
+    },
+    {
+      "name": "step timeout",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 100
+      },
+      "responses": [
+        {
+          "delay": 180
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request timed out"
+    },
+    {
+      "name": "total timeout",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 1000
+      },
+      "responses": [
+        {
+          "delay": 600
+        },
+        {
+          "delay": 600
+        }
+      ],
+      "status": 0,
+      "message": "step 2: request timed out",
+      "timeoutMs": 1000
+    },
+    {
+      "name": "latency warning",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "maxLatencyMs": 1
+      },
+      "responses": [
+        {
+          "delay": 8
+        },
+        {}
+      ],
+      "status": 2,
+      "message": "response exceeded latency threshold"
+    },
+    {
+      "name": "body timeout",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ],
+        "stepTimeoutMs": 100
+      },
+      "responses": [
+        {
+          "bodyHang": true
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request timed out"
+    },
+    {
+      "name": "HEAD advertised large body",
+      "options": {
+        "steps": [
+          {
+            "method": "HEAD",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "headers": {
+            "content-length": "2097152"
+          }
+        },
+        {}
+      ],
+      "status": 1,
+      "message": ""
+    },
+    {
+      "name": "expanded request cap",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "extract": [
+              {
+                "name": "token",
+                "source": "json",
+                "path": "token"
+              }
+            ]
+          },
+          {
+            "method": "POST",
+            "url": "https://example.com/end",
+            "body": "{{token}}{{token}}"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "body": "{\"token\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+        }
+      ],
+      "status": 0,
+      "message": "step 2: request body too large"
+    },
+    {
+      "name": "same origin redirect preserves headers",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "headers": {
+              "Authorization": "Bearer magnolia"
+            }
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "/next"
+          }
+        },
+        {
+          "expect": {
+            "headers": {
+              "authorization": "Bearer magnolia"
+            }
+          }
+        },
+        {}
+      ],
+      "status": 1,
+      "message": ""
+    },
+    {
+      "name": "unsafe redirect ftp://example.com/end",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "ftp://example.com/end"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    },
+    {
+      "name": "unsafe redirect https://user:pass@example.com/end",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "https://user:pass@example.com/end"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    },
+    {
+      "name": "combined response cookies",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start",
+            "name": "orchid magnolia"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "headers": {
+            "set-cookie": "a=orchid; Path=/, b=\"magnolia\"; HttpOnly"
+          }
+        },
+        {}
+      ],
+      "status": 1,
+      "message": "",
+      "redactedNames": {
+        "1": "[REDACTED] [REDACTED]"
+      },
+      "secrets": [
+        "orchid",
+        "magnolia"
+      ]
+    },
+    {
+      "name": "empty redirect body",
+      "options": {
+        "steps": [
+          {
+            "method": "POST",
+            "url": "https://example.com/start",
+            "body": ""
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 307,
+          "headers": {
+            "location": "https://other.com/next"
+          }
+        },
+        {
+          "expect": {
+            "method": "POST"
+          }
+        },
+        {}
+      ],
+      "status": 1,
+      "message": ""
+    },
+    {
+      "name": "invalid redirect URL",
+      "options": {
+        "steps": [
+          {
+            "method": "GET",
+            "url": "https://example.com/start"
+          },
+          {
+            "method": "GET",
+            "url": "https://example.com/end"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": 302,
+          "headers": {
+            "location": "http://[invalid"
+          }
+        }
+      ],
+      "status": 0,
+      "message": "step 1: request failed"
+    }
+  ],
+  "extraction": [
+    {
+      "value": {
+        "data": {
+          "token": "abc"
+        },
+        "items": [
+          {
+            "id": 7
+          }
+        ]
+      },
+      "path": "data.token",
+      "expected": "abc"
+    },
+    {
+      "value": {
+        "items": [
+          {
+            "id": 7
+          }
+        ]
+      },
+      "path": "items.0.id",
+      "expected": "7"
+    },
+    {
+      "value": {
+        "ok": true
+      },
+      "path": "ok",
+      "expected": "true"
+    },
+    {
+      "value": {
+        "items": []
+      },
+      "path": "items.0.id",
+      "expected": null
+    },
+    {
+      "value": {
+        "x": null
+      },
+      "path": "x",
+      "expected": null
+    },
+    {
+      "value": {
+        "x": {}
+      },
+      "path": "x",
+      "expected": null
+    },
+    {
+      "value": {
+        "x": []
+      },
+      "path": "x",
+      "expected": null
+    },
+    {
+      "value": {
+        "x": 1.5
+      },
+      "path": "x",
+      "expected": null
+    },
+    {
+      "value": {
+        "x": 0
+      },
+      "path": "x",
+      "expected": "0"
+    },
+    {
+      "value": {
+        "x": ""
+      },
+      "path": "x",
+      "expected": ""
+    }
+  ]
+}

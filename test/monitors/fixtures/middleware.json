@@ -1,0 +1,1537 @@
+{
+  "validation": [
+    {
+      "name": "redis defaults",
+      "type": "redis",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "redis tls",
+      "type": "redis",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "redis unknown option",
+      "type": "redis",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "redis source",
+      "type": "redis",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "redis sources",
+      "type": "redis",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "redis consensus",
+      "type": "redis",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "redis tls invalid",
+      "type": "redis",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "redis server name",
+      "type": "redis",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "redis latency",
+      "type": "redis",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "redis wrong credential field",
+      "type": "redis",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "postgres defaults",
+      "type": "postgres",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "postgres tls",
+      "type": "postgres",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "postgres unknown option",
+      "type": "postgres",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "postgres source",
+      "type": "postgres",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "postgres sources",
+      "type": "postgres",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "postgres consensus",
+      "type": "postgres",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "postgres tls invalid",
+      "type": "postgres",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "postgres server name",
+      "type": "postgres",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "postgres latency",
+      "type": "postgres",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "postgres wrong credential field",
+      "type": "postgres",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "mysql defaults",
+      "type": "mysql",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "mysql tls",
+      "type": "mysql",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "mysql unknown option",
+      "type": "mysql",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "mysql source",
+      "type": "mysql",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "mysql sources",
+      "type": "mysql",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "mysql consensus",
+      "type": "mysql",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "mysql tls invalid",
+      "type": "mysql",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "mysql server name",
+      "type": "mysql",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "mysql latency",
+      "type": "mysql",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "mysql wrong credential field",
+      "type": "mysql",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "grpc defaults",
+      "type": "grpc",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "grpc tls",
+      "type": "grpc",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "grpc unknown option",
+      "type": "grpc",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "grpc source",
+      "type": "grpc",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "grpc sources",
+      "type": "grpc",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "grpc consensus",
+      "type": "grpc",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "grpc tls invalid",
+      "type": "grpc",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "grpc server name",
+      "type": "grpc",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "grpc latency",
+      "type": "grpc",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "grpc wrong credential field",
+      "type": "grpc",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "smtp defaults",
+      "type": "smtp",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "smtp tls",
+      "type": "smtp",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "smtp unknown option",
+      "type": "smtp",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "smtp source",
+      "type": "smtp",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "smtp sources",
+      "type": "smtp",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "smtp consensus",
+      "type": "smtp",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "smtp tls invalid",
+      "type": "smtp",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "smtp server name",
+      "type": "smtp",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "smtp latency",
+      "type": "smtp",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "smtp wrong credential field",
+      "type": "smtp",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "imap defaults",
+      "type": "imap",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "imap tls",
+      "type": "imap",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "imap unknown option",
+      "type": "imap",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "imap source",
+      "type": "imap",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "imap sources",
+      "type": "imap",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "imap consensus",
+      "type": "imap",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "imap tls invalid",
+      "type": "imap",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "imap server name",
+      "type": "imap",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "imap latency",
+      "type": "imap",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "imap wrong credential field",
+      "type": "imap",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "mqtt defaults",
+      "type": "mqtt",
+      "options": {},
+      "error": null
+    },
+    {
+      "name": "mqtt tls",
+      "type": "mqtt",
+      "options": {
+        "tls": true,
+        "serverName": "Example.com",
+        "maxLatencyMs": 1
+      },
+      "error": null
+    },
+    {
+      "name": "mqtt unknown option",
+      "type": "mqtt",
+      "options": {
+        "unknown": true
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "mqtt source",
+      "type": "mqtt",
+      "options": {
+        "check_source": {
+          "type": "agent",
+          "agent_id": "x"
+        }
+      },
+      "error": "middleware_source_unsupported"
+    },
+    {
+      "name": "mqtt sources",
+      "type": "mqtt",
+      "options": {
+        "check_sources": []
+      },
+      "error": "check_sources_count_invalid"
+    },
+    {
+      "name": "mqtt consensus",
+      "type": "mqtt",
+      "options": {
+        "check_consensus": "majority"
+      },
+      "error": "check_sources_required"
+    },
+    {
+      "name": "mqtt tls invalid",
+      "type": "mqtt",
+      "options": {
+        "tls": "true"
+      },
+      "error": "middleware_tls_invalid"
+    },
+    {
+      "name": "mqtt server name",
+      "type": "mqtt",
+      "options": {
+        "serverName": "evil@host"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "mqtt latency",
+      "type": "mqtt",
+      "options": {
+        "maxLatencyMs": 0
+      },
+      "error": "middleware_max_latency_invalid"
+    },
+    {
+      "name": "mqtt wrong credential field",
+      "type": "mqtt",
+      "options": {
+        "auth": {
+          "password": "fixture-secret"
+        }
+      },
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "smtp starttls",
+      "type": "smtp",
+      "options": {
+        "starttls": true
+      },
+      "error": null
+    },
+    {
+      "name": "smtp conflict",
+      "type": "smtp",
+      "options": {
+        "tls": true,
+        "starttls": true
+      },
+      "error": "middleware_tls_conflict"
+    },
+    {
+      "name": "smtp invalid starttls",
+      "type": "smtp",
+      "options": {
+        "starttls": 1
+      },
+      "error": "middleware_starttls_invalid"
+    },
+    {
+      "name": "imap starttls",
+      "type": "imap",
+      "options": {
+        "starttls": true
+      },
+      "error": null
+    },
+    {
+      "name": "imap conflict",
+      "type": "imap",
+      "options": {
+        "tls": true,
+        "starttls": true
+      },
+      "error": "middleware_tls_conflict"
+    },
+    {
+      "name": "imap invalid starttls",
+      "type": "imap",
+      "options": {
+        "starttls": 1
+      },
+      "error": "middleware_starttls_invalid"
+    },
+    {
+      "name": "redis credentials",
+      "type": "redis",
+      "options": {
+        "username": "polaris",
+        "password": "fixture-secret"
+      },
+      "error": null
+    },
+    {
+      "name": "redis password wrong type",
+      "type": "redis",
+      "options": {
+        "password": null
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "redis password control",
+      "type": "redis",
+      "options": {
+        "password": "a\nb"
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "redis username too long",
+      "type": "redis",
+      "options": {
+        "username": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_username_invalid"
+    },
+    {
+      "name": "redis secret too long",
+      "type": "redis",
+      "options": {
+        "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "mqtt credentials",
+      "type": "mqtt",
+      "options": {
+        "username": "polaris",
+        "password": "fixture-secret"
+      },
+      "error": null
+    },
+    {
+      "name": "mqtt password wrong type",
+      "type": "mqtt",
+      "options": {
+        "password": null
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "mqtt password control",
+      "type": "mqtt",
+      "options": {
+        "password": "a\nb"
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "mqtt username too long",
+      "type": "mqtt",
+      "options": {
+        "username": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_username_invalid"
+    },
+    {
+      "name": "mqtt secret too long",
+      "type": "mqtt",
+      "options": {
+        "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_password_invalid"
+    },
+    {
+      "name": "redis AUTH only",
+      "type": "redis",
+      "options": {
+        "password": "fixture-secret"
+      },
+      "error": null
+    },
+    {
+      "name": "redis missing password",
+      "type": "redis",
+      "options": {
+        "username": "polaris"
+      },
+      "error": null
+    },
+    {
+      "name": "mqtt missing username",
+      "type": "mqtt",
+      "options": {
+        "password": "fixture-secret"
+      },
+      "error": "middleware_credentials_invalid"
+    },
+    {
+      "name": "postgres user",
+      "type": "postgres",
+      "options": {
+        "user": ""
+      },
+      "error": "middleware_user_invalid"
+    },
+    {
+      "name": "postgres database",
+      "type": "postgres",
+      "options": {
+        "database": ""
+      },
+      "error": "middleware_database_invalid"
+    },
+    {
+      "name": "postgres startup",
+      "type": "postgres",
+      "options": {
+        "user": "polaris",
+        "database": "postgres"
+      },
+      "error": null
+    },
+    {
+      "name": "grpc service",
+      "type": "grpc",
+      "options": {
+        "service": "app.health"
+      },
+      "error": null
+    },
+    {
+      "name": "grpc wrong service",
+      "type": "grpc",
+      "options": {
+        "service": 2
+      },
+      "error": "middleware_service_invalid"
+    },
+    {
+      "name": "mqtt empty client",
+      "type": "mqtt",
+      "options": {
+        "clientId": ""
+      },
+      "error": "middleware_client_id_invalid"
+    },
+    {
+      "name": "mqtt named client",
+      "type": "mqtt",
+      "options": {
+        "clientId": "polaris-probe"
+      },
+      "error": null
+    },
+    {
+      "name": "options not object",
+      "type": "redis",
+      "options": [],
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "options null",
+      "type": "redis",
+      "options": null,
+      "error": "middleware_options_invalid"
+    },
+    {
+      "name": "common {'notificationEnabled': None}",
+      "type": "redis",
+      "options": {
+        "notificationEnabled": null
+      },
+      "error": "options_json_invalid"
+    },
+    {
+      "name": "common {'notificationChannelIds': [1]}",
+      "type": "redis",
+      "options": {
+        "notificationChannelIds": [
+          1
+        ]
+      },
+      "error": "options_json_invalid"
+    },
+    {
+      "name": "common {'notificationChannelIds': ['a', 'a']}",
+      "type": "redis",
+      "options": {
+        "notificationChannelIds": [
+          "a",
+          "a"
+        ]
+      },
+      "error": "options_json_invalid"
+    },
+    {
+      "name": "common {'alert_fail_threshold': 0}",
+      "type": "redis",
+      "options": {
+        "alert_fail_threshold": 0
+      },
+      "error": "alert_fail_threshold_invalid"
+    },
+    {
+      "name": "common {'alert_recovery_threshold': 11}",
+      "type": "redis",
+      "options": {
+        "alert_recovery_threshold": 11
+      },
+      "error": "alert_recovery_threshold_invalid"
+    },
+    {
+      "name": "common {'alert_repeat_interval_sec': -1}",
+      "type": "redis",
+      "options": {
+        "alert_repeat_interval_sec": -1
+      },
+      "error": "alert_repeat_interval_sec_invalid"
+    },
+    {
+      "name": "common {'alert_parent_monitor_id': ''}",
+      "type": "redis",
+      "options": {
+        "alert_parent_monitor_id": ""
+      },
+      "error": "alert_parent_monitor_id_invalid"
+    },
+    {
+      "name": "common {'check_source': {'type': 'server'}}",
+      "type": "redis",
+      "options": {
+        "check_source": {
+          "type": "server"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "common {'notificationChannelIds': ['a'], 'notificationEnabled': False, 'alert_fail_threshold': 2}",
+      "type": "redis",
+      "options": {
+        "notificationChannelIds": [
+          "a"
+        ],
+        "notificationEnabled": false,
+        "alert_fail_threshold": 2
+      },
+      "error": null
+    },
+    {
+      "name": "invalid SNI example.com/path",
+      "type": "redis",
+      "options": {
+        "serverName": "example.com/path"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI example.com?x",
+      "type": "redis",
+      "options": {
+        "serverName": "example.com?x"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI 192.0.2.1.",
+      "type": "redis",
+      "options": {
+        "serverName": "192.0.2.1."
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI ex ample.com",
+      "type": "redis",
+      "options": {
+        "serverName": "ex ample.com"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI example.com:443",
+      "type": "redis",
+      "options": {
+        "serverName": "example.com:443"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI example.com#x",
+      "type": "redis",
+      "options": {
+        "serverName": "example.com#x"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "invalid SNI ?xample.com",
+      "type": "redis",
+      "options": {
+        "serverName": "?xample.com"
+      },
+      "error": "middleware_server_name_invalid"
+    },
+    {
+      "name": "service size bound",
+      "type": "grpc",
+      "options": {
+        "service": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_service_invalid"
+    },
+    {
+      "name": "user size bound",
+      "type": "postgres",
+      "options": {
+        "user": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_user_invalid"
+    },
+    {
+      "name": "database size bound",
+      "type": "postgres",
+      "options": {
+        "database": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_database_invalid"
+    },
+    {
+      "name": "clientId size bound",
+      "type": "mqtt",
+      "options": {
+        "clientId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "error": "middleware_client_id_invalid"
+    },
+    {
+      "name": "literal control string",
+      "type": "redis",
+      "options": {
+        "username": "ab"
+      },
+      "error": "middleware_username_invalid"
+    }
+  ],
+  "targets": [
+    {
+      "type": "redis",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:6379"
+    },
+    {
+      "type": "redis",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "redis",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:6379"
+    },
+    {
+      "type": "redis",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:6379"
+    },
+    {
+      "type": "redis",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:6379"
+    },
+    {
+      "type": "redis",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:6379"
+    },
+    {
+      "type": "postgres",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:5432"
+    },
+    {
+      "type": "postgres",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "postgres",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:5432"
+    },
+    {
+      "type": "postgres",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:5432"
+    },
+    {
+      "type": "postgres",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:5432"
+    },
+    {
+      "type": "postgres",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:5432"
+    },
+    {
+      "type": "mysql",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:3306"
+    },
+    {
+      "type": "mysql",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "mysql",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:3306"
+    },
+    {
+      "type": "mysql",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:3306"
+    },
+    {
+      "type": "mysql",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:3306"
+    },
+    {
+      "type": "mysql",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:3306"
+    },
+    {
+      "type": "grpc",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:50051"
+    },
+    {
+      "type": "grpc",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "grpc",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:50051"
+    },
+    {
+      "type": "grpc",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:50051"
+    },
+    {
+      "type": "grpc",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:50051"
+    },
+    {
+      "type": "grpc",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:50051"
+    },
+    {
+      "type": "smtp",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:25"
+    },
+    {
+      "type": "smtp",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "smtp",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:25"
+    },
+    {
+      "type": "smtp",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:25"
+    },
+    {
+      "type": "smtp",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:25"
+    },
+    {
+      "type": "smtp",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:25"
+    },
+    {
+      "type": "imap",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:143"
+    },
+    {
+      "type": "imap",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "imap",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:143"
+    },
+    {
+      "type": "imap",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:143"
+    },
+    {
+      "type": "imap",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:143"
+    },
+    {
+      "type": "imap",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:143"
+    },
+    {
+      "type": "mqtt",
+      "target": "  EXAMPLE.com.  ",
+      "options": {},
+      "normalized": "example.com:1883"
+    },
+    {
+      "type": "mqtt",
+      "target": "Example.com:00123",
+      "options": {},
+      "normalized": "example.com:123"
+    },
+    {
+      "type": "mqtt",
+      "target": "[2001:0DB8:0:0:0:0:0:1]",
+      "options": {},
+      "normalized": "[2001:db8::1]:1883"
+    },
+    {
+      "type": "mqtt",
+      "target": "2001:db8::1",
+      "options": {},
+      "normalized": "[2001:db8::1]:1883"
+    },
+    {
+      "type": "mqtt",
+      "target": "192.0.2.1",
+      "options": {},
+      "normalized": "192.0.2.1:1883"
+    },
+    {
+      "type": "mqtt",
+      "target": "[::ffff:192.0.2.1]",
+      "options": {},
+      "normalized": "[::ffff:c000:201]:1883"
+    },
+    {
+      "type": "redis",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:6379"
+    },
+    {
+      "type": "postgres",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:5432"
+    },
+    {
+      "type": "mysql",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:3306"
+    },
+    {
+      "type": "grpc",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:443"
+    },
+    {
+      "type": "smtp",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:465"
+    },
+    {
+      "type": "imap",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:993"
+    },
+    {
+      "type": "mqtt",
+      "target": "example.com",
+      "options": {
+        "tls": true
+      },
+      "normalized": "example.com:8883"
+    },
+    {
+      "type": "smtp",
+      "target": "example.com",
+      "options": {
+        "starttls": true
+      },
+      "normalized": "example.com:587"
+    },
+    {
+      "type": "redis",
+      "target": "",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "[]",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "1.2.3.999",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "010.0.0.1",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host:",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host:0",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host:65536",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host:-1",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host:3.2",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "redis://example.com",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "user:secret@example.com",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "example.com/path",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "example.com?secret",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "[::1]:",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "[example.com]",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "fe80::1%eth0",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "999",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "0x7f000001",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "a..b",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "xn--",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "exa_mple",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "host\n:123",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": null,
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": 123,
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "192.0.2.1.",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "example.com:000000000000000000000000000000000000000000000000001",
+      "options": {},
+      "normalized": "example.com:1"
+    },
+    {
+      "type": "redis",
+      "target": "xn--bcher-kva.de",
+      "options": {},
+      "normalized": "xn--bcher-kva.de:6379"
+    },
+    {
+      "type": "redis",
+      "target": "xn--a.com",
+      "options": {},
+      "normalized": null
+    },
+    {
+      "type": "redis",
+      "target": "2001:db8::1:1234",
+      "options": {},
+      "normalized": "[2001:db8::1:1234]:6379"
+    }
+  ],
+  "fields": [
+    {
+      "fields": {
+        "check_ssl": true
+      },
+      "error": "middleware_addons_unsupported"
+    },
+    {
+      "fields": {
+        "check_domain": 1
+      },
+      "error": "middleware_addons_unsupported"
+    },
+    {
+      "fields": {
+        "check_dns": null
+      },
+      "error": "middleware_addons_unsupported"
+    },
+    {
+      "fields": {
+        "method": "POST"
+      },
+      "error": "middleware_transport_invalid"
+    },
+    {
+      "fields": {
+        "expected_status": "200"
+      },
+      "error": "middleware_transport_invalid"
+    },
+    {
+      "fields": {
+        "keyword": "secret"
+      },
+      "error": "middleware_transport_invalid"
+    },
+    {
+      "fields": {},
+      "error": null
+    }
+  ]
+}

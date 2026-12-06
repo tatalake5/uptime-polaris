@@ -1,0 +1,2 @@
+-- Theme configuration moved into presentation_state (0040); this migration is intentionally empty.
+-- 主题配置已并入 presentation_state（0040）；此迁移有意保留为空。

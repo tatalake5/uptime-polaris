@@ -1,0 +1,477 @@
+{
+  "schema": 2,
+  "id": "polaris-simple",
+  "short": "polaris-simple",
+  "name": "Polaris Simple",
+  "version": "0.2.0",
+  "description": "Swiss international typographic grid theme for status and machine dashboards.",
+  "themes": [
+    {
+      "id": "monitor",
+      "name": "Polaris Simple · Monitor",
+      "target": "monitor",
+      "entry": "monitor.html",
+      "capabilities": [
+        "public.config",
+        "public.status",
+        "public.monitors"
+      ],
+      "options": [
+        {
+          "key": "accent",
+          "label": "Accent color / 强调色",
+          "description": "Primary Swiss signal color for indices, active filters, and rules.",
+          "type": "color",
+          "default": "#E1251B"
+        },
+        {
+          "key": "colorMode",
+          "label": "Color mode / 色彩模式",
+          "type": "select",
+          "default": "system",
+          "choices": [
+            "system",
+            "light",
+            "dark"
+          ]
+        },
+        {
+          "key": "gridStyle",
+          "label": "Grid style / 线格风格",
+          "type": "select",
+          "default": "hairline",
+          "choices": [
+            "hairline",
+            "strong",
+            "ruled"
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "List layout / 排列模式",
+          "type": "select",
+          "default": "grid",
+          "choices": [
+            "grid",
+            "list"
+          ]
+        },
+        {
+          "key": "density",
+          "label": "Content density / 内容密度",
+          "type": "select",
+          "default": "normal",
+          "choices": [
+            "compact",
+            "normal",
+            "comfortable"
+          ]
+        },
+        {
+          "key": "columns",
+          "label": "Grid columns / 网格列数",
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        {
+          "key": "width",
+          "label": "Page width (px) / 页面宽度（像素）",
+          "type": "number",
+          "default": 1360,
+          "min": 960,
+          "max": 1920,
+          "step": 1
+        },
+        {
+          "key": "radius",
+          "label": "Corner radius (px) / 圆角（像素）",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "key": "showIndexNumbers",
+          "label": "Show Swiss index numbers / 显示章节编号",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "showMetrics",
+          "label": "Show metrics / 显示延迟与资源指标",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "showHistory",
+          "label": "Show uptime history bars / 显示历史状态条",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "brandKicker",
+          "label": "Masthead kicker / 顶部角标文案",
+          "type": "string",
+          "default": "POLARIS / LIVE STATUS"
+        },
+        {
+          "key": "footerNote",
+          "label": "Colophon note / 页脚说明",
+          "type": "textarea",
+          "default": ""
+        }
+      ],
+      "layout": {
+        "allowCustomBlocks": true,
+        "blocks": [
+          {
+            "type": "masthead",
+            "label": "Masthead / 瑞士报头",
+            "description": "Kicker, site title, description, and live status seal.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": false
+          },
+          {
+            "type": "kpi_strip",
+            "label": "KPI Strip / 核心指标带",
+            "description": "Four-column overview of operational count, availability, and latency.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          },
+          {
+            "type": "filter_bar",
+            "label": "Filter Bar / 检索与筛选栏",
+            "description": "Instant search and status filter tabs.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          },
+          {
+            "type": "items_grid",
+            "label": "Monitors Grid / 监控线格矩阵",
+            "description": "Live monitors in Swiss grid cells or tabular ledger rows.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": false
+          },
+          {
+            "type": "colophon",
+            "label": "Colophon / 页脚与公告",
+            "description": "Custom site notice, colophon note, and sync metadata.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          }
+        ],
+        "defaults": {
+          "list": [
+            "masthead",
+            "kpi_strip",
+            "filter_bar",
+            "items_grid",
+            "colophon"
+          ]
+        },
+        "presets": [
+          {
+            "id": "swiss_editorial",
+            "label": "Swiss Editorial / 瑞士刊物全览",
+            "description": "Full grid with masthead, KPI strip, filters, monitor matrix, and colophon.",
+            "list": [
+              "masthead",
+              "kpi_strip",
+              "filter_bar",
+              "items_grid",
+              "colophon"
+            ]
+          },
+          {
+            "id": "compact_ledger",
+            "label": "Compact Ledger / 紧凑台账",
+            "description": "Hide KPI strip and colophon to focus on search and live status rows.",
+            "list": [
+              "masthead",
+              {
+                "type": "kpi_strip",
+                "visible": false
+              },
+              "filter_bar",
+              "items_grid",
+              {
+                "type": "colophon",
+                "visible": false
+              }
+            ]
+          },
+          {
+            "id": "wallboard",
+            "label": "Wallboard / 监控大屏",
+            "description": "Masthead, KPI strip, and monitor matrix without interactive filters.",
+            "list": [
+              "masthead",
+              "kpi_strip",
+              {
+                "type": "filter_bar",
+                "visible": false
+              },
+              "items_grid",
+              {
+                "type": "colophon",
+                "visible": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "agent",
+      "name": "Polaris Simple · Machines",
+      "target": "agent",
+      "entry": "agent.html",
+      "capabilities": [
+        "public.config",
+        "public.servers"
+      ],
+      "options": [
+        {
+          "key": "accent",
+          "label": "Accent color / 强调色",
+          "description": "Primary Swiss signal color for indices, active filters, and rules.",
+          "type": "color",
+          "default": "#E1251B"
+        },
+        {
+          "key": "colorMode",
+          "label": "Color mode / 色彩模式",
+          "type": "select",
+          "default": "system",
+          "choices": [
+            "system",
+            "light",
+            "dark"
+          ]
+        },
+        {
+          "key": "gridStyle",
+          "label": "Grid style / 线格风格",
+          "type": "select",
+          "default": "hairline",
+          "choices": [
+            "hairline",
+            "strong",
+            "ruled"
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "List layout / 排列模式",
+          "type": "select",
+          "default": "grid",
+          "choices": [
+            "grid",
+            "list"
+          ]
+        },
+        {
+          "key": "density",
+          "label": "Content density / 内容密度",
+          "type": "select",
+          "default": "normal",
+          "choices": [
+            "compact",
+            "normal",
+            "comfortable"
+          ]
+        },
+        {
+          "key": "columns",
+          "label": "Grid columns / 网格列数",
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 4,
+          "step": 1
+        },
+        {
+          "key": "width",
+          "label": "Page width (px) / 页面宽度（像素）",
+          "type": "number",
+          "default": 1360,
+          "min": 960,
+          "max": 1920,
+          "step": 1
+        },
+        {
+          "key": "radius",
+          "label": "Corner radius (px) / 圆角（像素）",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "key": "showIndexNumbers",
+          "label": "Show Swiss index numbers / 显示章节编号",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "showMetrics",
+          "label": "Show metrics / 显示延迟与资源指标",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "showHistory",
+          "label": "Show uptime history bars / 显示资源进度条",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "brandKicker",
+          "label": "Masthead kicker / 顶部角标文案",
+          "type": "string",
+          "default": "POLARIS / LIVE STATUS"
+        },
+        {
+          "key": "footerNote",
+          "label": "Colophon note / 页脚说明",
+          "type": "textarea",
+          "default": ""
+        }
+      ],
+      "layout": {
+        "allowCustomBlocks": true,
+        "blocks": [
+          {
+            "type": "masthead",
+            "label": "Masthead / 瑞士报头",
+            "description": "Kicker, fleet title, description, and live status seal.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": false
+          },
+          {
+            "type": "kpi_strip",
+            "label": "KPI Strip / 机群指标带",
+            "description": "Four-column summary of online nodes, average CPU, memory, and disk.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          },
+          {
+            "type": "filter_bar",
+            "label": "Filter Bar / 检索与筛选栏",
+            "description": "Instant search and online/offline filter tabs.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          },
+          {
+            "type": "items_grid",
+            "label": "Fleet Grid / 机器线格矩阵",
+            "description": "Live machines in Swiss grid cells or tabular ledger rows.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": false
+          },
+          {
+            "type": "colophon",
+            "label": "Colophon / 页脚与公告",
+            "description": "Custom site notice, colophon note, and sync metadata.",
+            "views": [
+              "list"
+            ],
+            "collapsible": true,
+            "removable": true
+          }
+        ],
+        "defaults": {
+          "list": [
+            "masthead",
+            "kpi_strip",
+            "filter_bar",
+            "items_grid",
+            "colophon"
+          ]
+        },
+        "presets": [
+          {
+            "id": "swiss_editorial",
+            "label": "Swiss Editorial / 瑞士刊物全览",
+            "description": "Full grid with masthead, KPI strip, filters, fleet matrix, and colophon.",
+            "list": [
+              "masthead",
+              "kpi_strip",
+              "filter_bar",
+              "items_grid",
+              "colophon"
+            ]
+          },
+          {
+            "id": "compact_ledger",
+            "label": "Compact Ledger / 紧凑台账",
+            "description": "Hide KPI strip and colophon to focus on search and live fleet rows.",
+            "list": [
+              "masthead",
+              {
+                "type": "kpi_strip",
+                "visible": false
+              },
+              "filter_bar",
+              "items_grid",
+              {
+                "type": "colophon",
+                "visible": false
+              }
+            ]
+          },
+          {
+            "id": "wallboard",
+            "label": "Wallboard / 监控大屏",
+            "description": "Masthead, KPI strip, and fleet matrix without interactive filters.",
+            "list": [
+              "masthead",
+              "kpi_strip",
+              {
+                "type": "filter_bar",
+                "visible": false
+              },
+              "items_grid",
+              {
+                "type": "colophon",
+                "visible": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

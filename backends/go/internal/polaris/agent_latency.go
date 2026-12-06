@@ -1,0 +1,452 @@
+package polaris
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"net"
+	"net/http"
+	"strings"
+	"time"
+)
+
+var latencySchema = []string{
+	`CREATE TABLE IF NOT EXISTS agent_latency_targets(id TEXT PRIMARY KEY,name TEXT NOT NULL,protocol TEXT NOT NULL CHECK(protocol IN ('tcp','icmp')),host TEXT NOT NULL,port INTEGER,interval_seconds INTEGER NOT NULL DEFAULT 60 CHECK(interval_seconds BETWEEN 15 AND 3600),timeout_ms INTEGER NOT NULL DEFAULT 3000 CHECK(timeout_ms BETWEEN 500 AND 15000),agent_ids TEXT NOT NULL DEFAULT '[]',is_public INTEGER NOT NULL DEFAULT 1 CHECK(is_public IN (0,1)),enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),sort_order INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,CHECK((protocol='tcp' AND port BETWEEN 1 AND 65535 AND port IS NOT NULL) OR(protocol='icmp' AND port IS NULL)))`,
+	`CREATE TABLE IF NOT EXISTS agent_latency_samples(id TEXT PRIMARY KEY,target_id TEXT NOT NULL REFERENCES agent_latency_targets(id) ON DELETE CASCADE,agent_id TEXT NOT NULL,latency_ms DOUBLE PRECISION,success INTEGER NOT NULL CHECK(success IN (0,1)),error TEXT,checked_at TEXT NOT NULL)`,
+	`CREATE INDEX IF NOT EXISTS idx_agent_latency_samples_series ON agent_latency_samples(agent_id,target_id,checked_at)`,
+	`CREATE INDEX IF NOT EXISTS idx_agent_latency_samples_retention ON agent_latency_samples(checked_at)`,
+}
+
+const latencyColumns = "id,name,protocol,host,port,interval_seconds,timeout_ms,agent_ids,is_public,enabled,sort_order,created_at,updated_at"
+
+func readLatencyTargets(rows *sql.Rows) ([]Object, error) {
+	defer rows.Close()
+	out := []Object{}
+	for rows.Next() {
+		var id, name, protocol, host, ids, created, updated string
+		var port *int64
+		var interval, timeout, public, enabled, order int64
+		if err := rows.Scan(&id, &name, &protocol, &host, &port, &interval, &timeout, &ids, &public, &enabled, &order, &created, &updated); err != nil {
+			return nil, err
+		}
+		var portValue any
+		if port != nil {
+			portValue = *port
+		}
+		out = append(out, Object{"id": id, "name": name, "protocol": protocol, "host": host, "port": portValue, "interval_seconds": interval, "timeout_ms": timeout, "agent_ids": decodeStrings(ids), "is_public": public == 1, "enabled": enabled == 1, "sort_order": order, "created_at": created, "updated_at": updated})
+	}
+	return out, rows.Err()
+}
+func (a *App) latencyTargets(ctx context.Context) ([]Object, error) {
+	rows, err := a.store.db.QueryContext(ctx, "SELECT "+latencyColumns+" FROM agent_latency_targets ORDER BY sort_order,name,id")
+	if err != nil {
+		return nil, err
+	}
+	return readLatencyTargets(rows)
+}
+func (t *transaction) latencyTarget(id string) (Object, error) {
+	rows, err := t.tx.Query(t.store.query("SELECT "+latencyColumns+" FROM agent_latency_targets WHERE id=?"), id)
+	if err != nil {
+		return nil, err
+	}
+	targets, err := readLatencyTargets(rows)
+	if err != nil || len(targets) == 0 {
+		return nil, err
+	}
+	return targets[0], nil
+}
+func latencyAssigned(target Object, id string) bool {
+	ids := stringsOf(target["agent_ids"])
+	return len(ids) == 0 || contains(ids, id)
+}
+func latencyVersion(target Object) string {
+	return encode(project(target, []string{"protocol", "host", "port", "interval_seconds", "timeout_ms", "agent_ids", "enabled", "updated_at"}))
+}
+func latencyAddress(target Object) string {
+	if str(target, "protocol") == "icmp" {
+		return str(target, "host")
+	}
+	return net.JoinHostPort(str(target, "host"), fmt.Sprint(integer(target, "port")))
+}
+func (a *App) latencyRoutes() {
+	a.route("GET /api/admin/agent-latency-presets", false, func(w http.ResponseWriter, r *http.Request) error {
+		stored, err := a.store.get(r.Context(), "config", "agent_latency_presets")
+		if err != nil {
+			return err
+		}
+		if stored == nil {
+			stored = Object{"presets": []AgentLatencyPreset{}}
+		}
+		respond(w, 200, stored)
+		return nil
+	})
+	a.route("PUT /api/admin/agent-latency-presets", false, func(w http.ResponseWriter, r *http.Request) error {
+		input, err := body(r)
+		if err != nil {
+			return err
+		}
+		presets, err := validateAgentLatencyPresets(input)
+		if err != nil {
+			return err
+		}
+		stored := Object{"presets": presets}
+		if err := a.store.put(r.Context(), "config", "agent_latency_presets", stored); err != nil {
+			return err
+		}
+		respond(w, 200, stored)
+		return nil
+	})
+	a.route("PUT /api/admin/agents/{id}", false, a.updateHost)
+	a.route("PATCH /api/admin/agents/{id}", false, a.updateHost)
+	a.route("GET /api/admin/agent-latency-targets", false, func(w http.ResponseWriter, r *http.Request) error {
+		targets, err := a.latencyTargets(r.Context())
+		if err != nil {
+			return err
+		}
+		respond(w, 200, Object{"targets": targets})
+		return nil
+	})
+	a.route("POST /api/admin/agent-latency-targets", false, a.saveLatencyTarget)
+	a.route("PUT /api/admin/agent-latency-targets/{id}", false, a.saveLatencyTarget)
+	a.route("DELETE /api/admin/agent-latency-targets/{id}", false, func(w http.ResponseWriter, r *http.Request) error {
+		err := a.store.mutateDomain(r.Context(), domainLatency, func(t *transaction) error {
+			result, err := t.tx.Exec(t.store.query("DELETE FROM agent_latency_targets WHERE id=?"), r.PathValue("id"))
+			if err != nil {
+				return err
+			}
+			count, err := result.RowsAffected()
+			if err != nil {
+				return err
+			}
+			if count == 0 {
+				return failure("latency_target_not_found", 404)
+			}
+			_, err = t.tx.Exec(t.store.query("DELETE FROM polaris_documents WHERE kind='probe_job' AND "+t.store.jsonField("latency_target_id")+"=?"), r.PathValue("id"))
+			return err
+		})
+		if err != nil {
+			return err
+		}
+		respond(w, 200, Object{"ok": true})
+		return nil
+	})
+	a.route("GET /api/public/agents", true, a.publicServers)
+	a.route("GET /api/public/agents/{id}", true, a.publicServers)
+	a.route("GET /api/public/agents/{id}/latency", true, a.publicLatency)
+}
+func (a *App) saveLatencyTarget(w http.ResponseWriter, r *http.Request) error {
+	input, err := body(r)
+	if err != nil {
+		return failure("invalid_request", 400)
+	}
+	id := r.PathValue("id")
+	var target Object
+	err = a.store.mutateDomain(r.Context(), domainLatency, func(t *transaction) error {
+		var previous Object
+		if id != "" {
+			var err error
+			previous, err = t.latencyTarget(id)
+			if err != nil {
+				return err
+			}
+			if previous == nil {
+				return failure("latency_target_not_found", 404)
+			}
+		}
+		var err error
+		target, err = validateLatencyTarget(input, clone(previous))
+		if err != nil {
+			return err
+		}
+		for _, agentID := range stringsOf(target["agent_ids"]) {
+			agent, err := t.get("agent", agentID)
+			if err != nil {
+				return err
+			}
+			if agent == nil {
+				return failure("agent_not_found", 404)
+			}
+		}
+		target["id"] = id
+		if id == "" {
+			target["id"] = uuid()
+		}
+		now := time.Now().UTC().Format("2006-01-02T15:04:05.000Z")
+		if previous != nil && now <= str(previous, "updated_at") {
+			stamp, _ := time.Parse(time.RFC3339Nano, str(previous, "updated_at"))
+			now = stamp.Add(time.Millisecond).Format("2006-01-02T15:04:05.000Z")
+		}
+		target["created_at"], target["updated_at"] = now, now
+		if previous != nil {
+			target["created_at"] = previous["created_at"]
+		}
+		_, err = t.tx.Exec(t.store.query(`INSERT INTO agent_latency_targets (`+latencyColumns+`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,protocol=excluded.protocol,host=excluded.host,port=excluded.port,interval_seconds=excluded.interval_seconds,timeout_ms=excluded.timeout_ms,agent_ids=excluded.agent_ids,is_public=excluded.is_public,enabled=excluded.enabled,sort_order=excluded.sort_order,updated_at=excluded.updated_at`), target["id"], target["name"], target["protocol"], target["host"], target["port"], target["interval_seconds"], target["timeout_ms"], encode(target["agent_ids"]), boolInt(boolean(target["is_public"])), boolInt(boolean(target["enabled"])), target["sort_order"], target["created_at"], target["updated_at"])
+		if err != nil {
+			return err
+		}
+		if id != "" {
+			jobs, err := t.list("probe_job")
+			if err != nil {
+				return err
+			}
+			for _, job := range jobs {
+				if str(job, "latency_target_id") == id && contains([]string{"pending", "leased"}, str(job, "state")) {
+					job["state"] = "expired"
+					if err = t.put("probe_job", str(job, "run_id"), job); err != nil {
+						return err
+					}
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	status := 200
+	if id == "" {
+		status = 201
+	}
+	respond(w, status, Object{"target": target})
+	return nil
+}
+func (a *App) scheduleLatencyJobs(ctx context.Context, now int64, agentID string) error {
+	targets, err := a.latencyTargets(ctx)
+	if err != nil {
+		return err
+	}
+	if len(targets) == 0 {
+		return nil
+	}
+	return a.store.mutateDomain(ctx, domainLatency, func(t *transaction) error {
+		agents, err := t.list("agent")
+		if err != nil {
+			return err
+		}
+		for _, agent := range agents {
+			id := str(agent, "id")
+			if agentID != "" && id != agentID || !boolean(agent["active"]) || !boolean(agent["probe_enabled"]) {
+				continue
+			}
+			live, err := t.get("machine", id)
+			if err != nil {
+				return err
+			}
+			online := agentOnline(live, now)
+			if online == nil || !*online {
+				continue
+			}
+			for _, candidate := range targets {
+				target, err := t.latencyTarget(str(candidate, "id"))
+				if err != nil {
+					return err
+				}
+				if target == nil || !boolean(target["enabled"]) || !latencyAssigned(target, id) || !contains(stringsOf(live["capabilities"]), "probe_"+str(target, "protocol")) {
+					continue
+				}
+				interval := integer(target, "interval_seconds")
+				scheduled := now / interval * interval
+				run := fmt.Sprintf("latency:%s:%s:%d", str(target, "id"), id, scheduled)
+				existing, err := t.get("probe_job", run)
+				if err != nil {
+					return err
+				}
+				if existing != nil {
+					continue
+				}
+				job := Object{"run_id": run, "monitor_id": "latency:" + str(target, "id"), "latency_target_id": target["id"], "agent_id": id, "target": latencyAddress(target), "probe_type": target["protocol"], "type": target["protocol"], "method": "GET", "options_json": "{}", "expected_status": "200-299", "keyword": nil, "timeout_ms": target["timeout_ms"], "interval_sec": interval, "scheduled_at": scheduled, "source_version": latencyVersion(target), "state": "pending", "attempts": 0, "consumed": false}
+				if err = t.put("probe_job", run, job); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
+}
+func (t *transaction) latencyJobCurrent(job Object) (bool, error) {
+	live, err := t.get("machine", str(job, "agent_id"))
+	if err != nil {
+		return false, err
+	}
+	if !contains(stringsOf(live["capabilities"]), "probe_"+str(job, "probe_type")) {
+		return false, nil
+	}
+	target, err := t.latencyTarget(str(job, "latency_target_id"))
+	if err != nil {
+		return false, err
+	}
+	return target != nil && boolean(target["enabled"]) && latencyAssigned(target, str(job, "agent_id")) && latencyVersion(target) == str(job, "source_version"), nil
+}
+
+func (a *App) latencyQueue(ctx context.Context, t *transaction, id string, now int64) ([]Object, error) {
+	query := `SELECT data FROM polaris_documents WHERE kind='probe_job' AND ` + t.store.jsonField("agent_id") + `=? AND ` + t.store.jsonField("latency_target_id") + ` IS NOT NULL AND (` + t.store.jsonField("state") + `='pending' OR (` + t.store.jsonField("state") + `='leased' AND CAST(` + t.store.jsonField("lease_until") + ` AS BIGINT)<=?)) ORDER BY ` + t.store.jsonField("scheduled_at") + `,id LIMIT 128`
+	rows, err := t.tx.QueryContext(ctx, t.store.query(query), id, now)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Object{}
+	for rows.Next() {
+		var raw string
+		if err = rows.Scan(&raw); err != nil {
+			return nil, err
+		}
+		job, err := decodeObject(raw)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, job)
+	}
+	return out, rows.Err()
+}
+func (t *transaction) saveLatencySample(job Object) error {
+	success := integer(job, "status") == 1
+	var latency, message any
+	if success {
+		latency = job["latency_ms"]
+	} else {
+		message = job["message"]
+	}
+	_, err := t.tx.Exec(t.store.query("INSERT INTO agent_latency_samples(id,target_id,agent_id,latency_ms,success,error,checked_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING"), job["run_id"], job["latency_target_id"], job["agent_id"], latency, boolInt(success), message, hostISO(integer(job, "observed_at")))
+	return err
+}
+func (a *App) latencySummaries(ctx context.Context, id string, public bool, since, now int64) ([]Object, error) {
+	targets, err := a.latencyTargets(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := []Object{}
+	for _, target := range targets {
+		if public && (!boolean(target["is_public"]) || !boolean(target["enabled"])) || !latencyAssigned(target, id) {
+			continue
+		}
+		query := "SELECT latency_ms,success,checked_at FROM agent_latency_samples WHERE agent_id=? AND target_id=? AND checked_at<=?"
+		args := []any{id, target["id"], hostISO(now)}
+		if since > 0 {
+			query += " AND checked_at>=?"
+			args = append(args, hostISO(since))
+		}
+		query += " ORDER BY checked_at DESC,id DESC"
+		if since == 0 {
+			query += " LIMIT 20"
+		}
+		rows, err := a.store.db.QueryContext(ctx, a.store.query(query), args...)
+		if err != nil {
+			return nil, err
+		}
+		points := []Object{}
+		for rows.Next() {
+			var latency *float64
+			var success int
+			var checked string
+			if err = rows.Scan(&latency, &success, &checked); err != nil {
+				rows.Close()
+				return nil, err
+			}
+			var value any
+			if latency != nil {
+				value = *latency
+			}
+			points = append(points, Object{"latency_ms": value, "success": success == 1, "checked_at": checked})
+		}
+		err = rows.Err()
+		rows.Close()
+		if err != nil {
+			return nil, err
+		}
+		for i, j := 0, len(points)-1; i < j; i, j = i+1, j-1 {
+			points[i], points[j] = points[j], points[i]
+		}
+		summary := latencySummary(points)
+		summary["target_id"], summary["name"], summary["protocol"] = target["id"], target["name"], target["protocol"]
+		if since == 0 {
+			delete(summary, "avg_ms")
+			delete(summary, "p95_ms")
+		}
+		out = append(out, summary)
+	}
+	return out, nil
+}
+func (a *App) publicLatency(w http.ResponseWriter, r *http.Request) error {
+	rangeName := r.URL.Query().Get("range")
+	if !r.URL.Query().Has("range") {
+		rangeName = "24h"
+	}
+	seconds, ok := map[string]int64{"1h": 3600, "6h": 21600, "24h": 86400, "7d": 604800}[rangeName]
+	if !ok {
+		return failure("invalid_latency_range", 400)
+	}
+	kind, enabled, configured, _, err := a.pageContext(r)
+	if err != nil {
+		return err
+	}
+	if kind != "agent" || !enabled || !configured {
+		return failure("not_found", 404)
+	}
+	id := r.PathValue("id")
+	agent, err := a.store.get(r.Context(), "agent", id)
+	if err != nil {
+		return err
+	}
+	live, err := a.store.get(r.Context(), "machine", id)
+	if err != nil {
+		return err
+	}
+	if agent == nil || !boolean(agent["active"]) || !boolean(agent["is_public"]) || live["reported_at"] == nil {
+		return failure("not_found", 404)
+	}
+	now := time.Now().Unix()
+	targets, err := a.latencySummaries(r.Context(), id, true, now-seconds, now)
+	if err != nil {
+		return err
+	}
+	respond(w, 200, Object{"agent_id": id, "range": rangeName, "targets": targets, "now": now})
+	return nil
+}
+
+func decodeStrings(raw string) []string {
+	value, _ := decodeObject(`{"values":` + raw + `}`)
+	return stringsOf(value["values"])
+}
+func boolInt(value bool) int {
+	if value {
+		return 1
+	}
+	return 0
+}
+
+func validateLatencyPostgres(ctx context.Context, tx *sql.Tx) error {
+	columns := map[string]map[string]string{
+		"agent_latency_targets": {"id": "text:NO", "name": "text:NO", "protocol": "text:NO", "host": "text:NO", "port": "integer:YES", "interval_seconds": "integer:NO", "timeout_ms": "integer:NO", "agent_ids": "text:NO", "is_public": "integer:NO", "enabled": "integer:NO", "sort_order": "integer:NO", "created_at": "text:NO", "updated_at": "text:NO"},
+		"agent_latency_samples": {"id": "text:NO", "target_id": "text:NO", "agent_id": "text:NO", "latency_ms": "double precision:YES", "success": "integer:NO", "error": "text:YES", "checked_at": "text:NO"},
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT table_name,column_name,data_type,is_nullable FROM information_schema.columns WHERE table_schema=current_schema() AND table_name IN ('agent_latency_targets','agent_latency_samples')`)
+	if err != nil {
+		return err
+	}
+	seen := 0
+	for rows.Next() {
+		var table, column, kind, nullable string
+		if err = rows.Scan(&table, &column, &kind, &nullable); err != nil {
+			rows.Close()
+			return err
+		}
+		if columns[table][column] != kind+":"+nullable {
+			rows.Close()
+			return fmt.Errorf("incompatible latency schema")
+		}
+		seen++
+	}
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return err
+	}
+	if seen != 20 {
+		return fmt.Errorf("incomplete latency schema")
+	}
+	return nil
+}
+func isPublicAgentsPath(path string) bool {
+	return path == "/api/public/agents" || strings.HasPrefix(path, "/api/public/agents/")
+}

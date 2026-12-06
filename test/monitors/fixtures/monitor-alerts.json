@@ -1,0 +1,62 @@
+[
+  {"name":"inherited defaults","type":"http","defaultRetries":3,"options":{},"steps":[
+    {"primary":0,"status":4,"fails":1,"successes":0,"notify":false},
+    {"primary":0,"status":4,"fails":2,"successes":0,"notify":false},
+    {"primary":0,"status":0,"fails":3,"successes":0,"notify":true},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"failure and recovery flaps","type":"http","defaultRetries":10,"options":{"alert_fail_threshold":2,"alert_recovery_threshold":3},"steps":[
+    {"primary":0,"status":4,"fails":1,"successes":0,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":false},
+    {"primary":0,"status":4,"fails":1,"successes":0,"notify":false},
+    {"primary":0,"status":0,"fails":2,"successes":0,"notify":true},
+    {"primary":1,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":false},
+    {"primary":1,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"status":0,"fails":0,"successes":2,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"independent warning recovery","type":"http","defaultRetries":3,"options":{"alert_recovery_threshold":2},"steps":[
+    {"primary":1,"warning":true,"status":2,"fails":0,"successes":0,"notify":true},
+    {"primary":1,"status":2,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"warning":true,"status":2,"fails":0,"successes":0,"notify":false},
+    {"primary":1,"status":2,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"outage recovery with warnings","type":"http","defaultRetries":1,"options":{"alert_recovery_threshold":2},"steps":[
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":true},
+    {"primary":2,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":2,"status":2,"fails":0,"successes":0,"notify":true},
+    {"primary":2,"status":2,"fails":0,"successes":0,"notify":false},
+    {"primary":1,"status":2,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"warnings do not bypass failure threshold","type":"http","defaultRetries":3,"options":{"alert_fail_threshold":2},"steps":[
+    {"primary":0,"warning":true,"status":2,"fails":1,"successes":0,"notify":true},
+    {"primary":0,"warning":true,"status":0,"fails":2,"successes":0,"notify":true}
+  ]},
+  {"name":"push overrides and distinct recovery observations","type":"push","defaultRetries":10,"options":{"alert_fail_threshold":2,"alert_recovery_threshold":2},"steps":[
+    {"primary":0,"status":4,"fails":1,"successes":0,"notify":false},
+    {"primary":0,"status":0,"fails":2,"successes":0,"notify":true},
+    {"primary":1,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"fresh":false,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"push immediate default","type":"push","defaultRetries":10,"options":{},"steps":[
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":true},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"agent immediate default","type":"agent","defaultRetries":10,"options":{},"steps":[
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":true},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]},
+  {"name":"zero global retries settles immediately","type":"http","defaultRetries":0,"options":{},"steps":[
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":true}
+  ]},
+  {"name":"missing observation never recovers","type":"http","defaultRetries":1,"options":{"alert_recovery_threshold":2},"steps":[
+    {"primary":0,"status":0,"fails":1,"successes":0,"notify":true},
+    {"primary":4,"status":4,"fails":0,"successes":0,"notify":false},
+    {"primary":1,"status":0,"fails":0,"successes":1,"notify":false},
+    {"primary":1,"status":1,"fails":0,"successes":0,"notify":true}
+  ]}
+]

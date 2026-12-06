@@ -1,0 +1,215 @@
+{
+  "report": {
+    "cpu": {
+      "usage": 0
+    },
+    "ram": {
+      "total": 100,
+      "used": 20
+    },
+    "swap": {
+      "total": 0,
+      "used": 0
+    },
+    "load": {
+      "load1": null,
+      "load5": 0,
+      "load15": 0
+    },
+    "disk": {
+      "total": 100,
+      "used": 10
+    },
+    "network": {
+      "up": 0,
+      "down": 0,
+      "totalUp": 0,
+      "totalDown": 0
+    },
+    "connections": {
+      "tcp": 0,
+      "udp": 0
+    },
+    "uptime": 1,
+    "process": 1,
+    "interfaces": null,
+    "mounts": null,
+    "message": ""
+  },
+  "summary": {
+    "sample_count": 3,
+    "cpu_samples": 2,
+    "cpu_avg": 20,
+    "cpu_max": 30,
+    "mem_samples": 3,
+    "mem_pct_avg": 20,
+    "mem_pct_max": 25,
+    "load_1_avg": null,
+    "load_5_avg": 0,
+    "net_up_bytes": 120,
+    "net_down_bytes": 60,
+    "duration_sec": 60,
+    "network_duration_sec": 60
+  },
+  "steps": [
+    {
+      "name": "normal",
+      "observed": -30,
+      "cpu": 32,
+      "totalUp": 100,
+      "buckets": [
+        -120
+      ],
+      "ignored": false,
+      "latest": -30,
+      "latestCpu": 32,
+      "stored": [
+        -120
+      ]
+    },
+    {
+      "name": "exact-retry",
+      "observed": -30,
+      "cpu": 32,
+      "totalUp": 100,
+      "buckets": [
+        -120
+      ],
+      "ignored": true,
+      "latest": -30,
+      "latestCpu": 32,
+      "stored": [
+        -120
+      ]
+    },
+    {
+      "name": "equal-timestamp-conflict",
+      "observed": -30,
+      "cpu": 91,
+      "totalUp": 900,
+      "buckets": [
+        -120
+      ],
+      "ignored": true,
+      "latest": -30,
+      "latestCpu": 32,
+      "stored": [
+        -120
+      ]
+    },
+    {
+      "name": "advance",
+      "observed": 0,
+      "cpu": 42,
+      "totalUp": 120,
+      "buckets": [
+        -60
+      ],
+      "ignored": false,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -120,
+        -60
+      ]
+    },
+    {
+      "name": "out-of-order",
+      "observed": -90,
+      "cpu": 80,
+      "totalUp": 800,
+      "buckets": [
+        -180
+      ],
+      "ignored": false,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -180,
+        -120,
+        -60
+      ]
+    },
+    {
+      "name": "delayed-backfill",
+      "observed": -240,
+      "cpu": 79,
+      "totalUp": 790,
+      "buckets": [
+        -360,
+        -300,
+        -360
+      ],
+      "ignored": false,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -360,
+        -300,
+        -180,
+        -120,
+        -60
+      ]
+    },
+    {
+      "name": "backfill-replay",
+      "observed": -240,
+      "cpu": 79,
+      "totalUp": 790,
+      "buckets": [
+        -360,
+        -300,
+        -360
+      ],
+      "ignored": true,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -360,
+        -300,
+        -180,
+        -120,
+        -60
+      ]
+    },
+    {
+      "name": "future",
+      "observed": 360,
+      "cpu": 95,
+      "totalUp": 900,
+      "buckets": [
+        300
+      ],
+      "ignored": false,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -360,
+        -300,
+        -180,
+        -120,
+        -60
+      ],
+      "deferred": true
+    },
+    {
+      "name": "expired",
+      "observed": -86520,
+      "cpu": 95,
+      "totalUp": 900,
+      "buckets": [
+        -86580
+      ],
+      "ignored": true,
+      "latest": 0,
+      "latestCpu": 42,
+      "stored": [
+        -360,
+        -300,
+        -180,
+        -120,
+        -60
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "themes": [
+    {
+      "id": "polaris-simple",
+      "short": "polaris-simple",
+      "name": "Polaris Simple",
+      "description": "Swiss international typographic grid theme for status and machine dashboards.",
+      "version": "0.2.0",
+      "downloadUrl": "https://raw.githubusercontent.com/XingLingQAQ/UptimePolaris/main/examples/themes/polaris-simple/polaris-simple.zip",
+      "sha256": "2f6863f852b879a43eed8904f219c0e95148a338faa0df9ba7837428bf997d27",
+      "repository": "https://github.com/XingLingQAQ/UptimePolaris",
+      "targets": [
+        "monitor",
+        "agent"
+      ],
+      "tags": [
+        "minimal",
+        "swiss-grid"
+      ],
+      "verified": true
+    }
+  ]
+}

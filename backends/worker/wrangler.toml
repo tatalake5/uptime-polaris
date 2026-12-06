@@ -1,0 +1,98 @@
+name = "uptime-polaris"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+# postgres 驱动需要 nodejs_compat；连接只在请求/任务作用域内建立。
+# The Postgres driver requires nodejs_compat; connections live only within request or task scopes.
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[analytics]
+binding = "ANALYTICS_SQL"
+
+[exports.default]
+type = "worker"
+[exports.default.cache]
+enabled = false
+
+[exports.PublicApi]
+type = "worker"
+[exports.PublicApi.cache]
+enabled = true
+
+# 旧版初始化配置使用的 Durable Object 已删除；保留 tombstone 让仍存在的命名空间可以清理。
+# The Durable Object used by the old setup configuration is gone; keep a tombstone so an existing namespace can be deleted.
+[exports.SetupConfiguration]
+type = "durable-object"
+state = "deleted"
+
+# npm run build 输出 public/；公开页 /，管理页 /admin。
+# npm run build writes public/; the public page is / and the console is /admin.
+[assets]
+directory = "../../public"
+binding = "ASSETS"
+# 公开深链接选择主题；管理、登录与初始化使用内置 SPA。
+# Public deep links select themes; management, login, and setup use the built-in SPA.
+run_worker_first = [
+  "/api", "/api/*",
+  "/", "/admin", "/admin/*", "/login", "/login/*", "/setup", "/setup/*",
+  "/monitor/*", "/status/*", "/server/*", "/servers", "/servers/", "/ai", "/ai/",
+  "/theme/*", "/polaris-maintenance.js", "/agent/*", "/__scheduled"
+]
+not_found_handling = "single-page-application"
+html_handling = "auto-trailing-slash"
+
+# 页面配置 PostgreSQL 时绑定已创建的 KV 命名空间。
+# Bind an existing KV namespace to configure PostgreSQL in the setup page.
+# [[kv_namespaces]]
+# binding = "CONFIG"
+# id = "<KV namespace ID>"
+
+[[d1_databases]]
+# 部署前核对实际账号的数据库 UUID。
+# Verify the database UUID for the target account before deployment.
+binding = "DB"
+database_name = "uptime"
+database_id = "00000000-0000-4000-8000-000000000000"
+migrations_dir = "../../database/schema/d1"
+
+# 可选：仅主题资产使用 R2；只用内置 UI 可移除此块。
+# 本地由 Wrangler 模拟，部署前需建立并核对真实 bucket。
+# Optional: R2 stores theme assets only; remove this block when using only the built-in UI.
+# Wrangler emulates it locally; create and verify the actual bucket before deployment.
+[[r2_buckets]]
+binding = "THEMES"
+bucket_name = "uptime-themes"
+
+# Worker 初始化必需；部署前先在账号中启用 Analytics Engine。
+# Required for Worker setup; enable Analytics Engine in the account before deployment.
+# SQL 回填通过 ANALYTICS_SQL 绑定读取，无需查询凭据。
+# SQL backfill reads through ANALYTICS_SQL without query credentials.
+[[analytics_engine_datasets]]
+binding = "UPTIME"
+dataset = "uptime_heartbeats"
+
+[triggers]
+# 每分钟检查；UTC 00:10 回填/清理，最多三天桶、两天重叠、持久游标补漏。
+# Check every minute; backfill and cleanup at 00:10 UTC, with at most three day buckets,
+# a two-day overlap, and a persistent cursor to fill gaps.
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+# 安装凭据：wrangler secret put ADMIN_TOKEN。
+# /login 的首次设置选择自己的账号；ADMIN_TOKEN 也供管理 API 使用。
+# Installation credential: wrangler secret put ADMIN_TOKEN.
+# First-time setup at /login creates the operator's own account; ADMIN_TOKEN also authorizes the management API.
+[vars]
+# 使用 Workers WebCrypto 支持的最高 PBKDF2 成本。
+# Default to 5000 iterations for the Workers Free 10 ms CPU budget; paid deployments can raise this within their limit.
+PBKDF2_ITERATIONS = "5000"
+
+# d1 使用 DB；postgres 使用 DATABASE_URL secret，可移除 D1 绑定。
+# D1 迁移按 ledger 应用；PG 发现 database/schema/postgres/*.postgres.sql 全部文件。
+# 迁移/部署由操作者执行，见 docs/operations.md。
+# D1 uses DB; Postgres uses the DATABASE_URL secret and permits removing the D1 binding.
+# D1 applies migrations by ledger; PG discovers all database/schema/postgres/*.postgres.sql files.
+# Operators run migrations and deployments; see docs/operations.md.
+# DATABASE_TYPE 可省略：绑定 DB 时为 d1，未绑定时为 postgres。
+# DATABASE_TYPE may be omitted: d1 with a DB binding, postgres otherwise.
